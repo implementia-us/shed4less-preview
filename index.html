@@ -1,0 +1,1701 @@
+<!doctype html>
+<!-- Copy rule for this page, set by Emanuel: never use em dashes or en dashes in any text. Use commas, colons, or a plain hyphen in ranges. -->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>Shed4Less: Sheds, Steel Buildings & Premium Metal Buildings in Central Florida</title>
+<meta name="description" content="Build your shed online with a live price, place your doors and windows on the floor plan, see it in your yard, and reserve with a deposit. Six Central Florida locations." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+:root{
+  --graphite:#1B1D1F; --steel:#2A2D30; --concrete:#8E9089; --line:#3A3D40;
+  --bone:#E7E4DD; --brass:#B08A3C;
+  --pine:#1B1D1F; --pine2:#2A2D30; --bone2:#E7E4DD;
+  --orange:#B08A3C; --orange-d:#B08A3C; --asphalt:#1B1D1F; --asphalt2:#8E9089;
+  --storm:#2A2D30; --grass:#8E9089; --line-d:#3A3D40;
+  --shadow:none; --ease:cubic-bezier(0.22,1,0.36,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-bottom:92px}
+body{margin:0;background:var(--bone);color:var(--graphite);font-family:"Barlow",system-ui,sans-serif;font-size:16.5px;line-height:1.55;overflow-x:hidden;font-variant-numeric:tabular-nums}
+h1,h2,h3,.osw{font-family:"Barlow Condensed",sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.02em;color:var(--graphite);line-height:1.05}
+img{max-width:100%;display:block}
+a{color:var(--steel)}
+button{font:inherit}
+:focus-visible{outline:2px solid var(--graphite);outline-offset:2px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:2px;padding:13px 22px;font-weight:600;font-size:15.5px;letter-spacing:.05em;text-transform:uppercase;cursor:pointer;border:1px solid transparent;text-decoration:none;min-height:48px;transition:background .18s var(--ease),color .18s var(--ease),border-color .18s var(--ease);text-align:center}
+.btn:active{transform:scale(.98)}
+.btn-org{background:var(--brass);color:var(--graphite)}
+.btn-org:hover{background:var(--graphite);color:var(--bone)}
+.btn-pine{background:var(--graphite);color:var(--bone)}
+.btn-pine:hover{background:var(--steel)}
+.btn-line{background:transparent;color:var(--graphite);border:1px solid var(--graphite)}
+.btn-line:hover{background:var(--graphite);color:var(--bone)}
+.btn-bone{background:var(--bone);color:var(--graphite)}
+.btn-outline-w{background:transparent;color:var(--bone);border:1px solid var(--bone)}
+.btn-outline-w:hover{background:var(--bone);color:var(--graphite)}
+.btn-ghostw{background:transparent;color:var(--bone);border:1px solid var(--bone)}
+.sec{padding:56px 0}
+.sec-pine{background:var(--graphite);color:var(--bone)}
+.sec-pine h2,.sec-pine h3{color:var(--bone)}
+.sec-alt{background:var(--bone2);border-top:1px solid var(--concrete);border-bottom:1px solid var(--concrete)}
+.sec h2{font-size:34px;margin:0 0 10px}
+.sec-sub{max-width:760px;margin:0 0 28px;font-size:17px}
+.sec-pine .sec-sub{color:#E7E4DD}
+.tagchip{display:inline-block;background:var(--steel);color:var(--bone);font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;border-radius:2px;padding:3px 9px}
+.windchip{display:inline-block;background:var(--steel);color:var(--bone);font-size:12.5px;font-weight:600;border-radius:2px;padding:3px 9px}
+.price{color:var(--graphite);font-weight:600}
+.note-sm{font-size:13.5px;color:var(--asphalt2)}
+.sec-pine .note-sm{color:#8E9089}
+
+/* ---------- header ---------- */
+header.site{position:sticky;top:0;z-index:70;background:var(--graphite);color:var(--bone);border-bottom:1px solid var(--line)}
+.hd-in{display:flex;align-items:center;gap:20px;max-width:1200px;margin:0 auto;padding:10px 16px}
+.logo{font-family:"Barlow Condensed";font-weight:600;font-size:25px;text-transform:uppercase;color:var(--bone);text-decoration:none;letter-spacing:.05em;white-space:nowrap}
+.logo b{color:var(--concrete);font-weight:600}
+nav.main{display:flex;gap:20px;margin-left:auto}
+nav.main a{color:var(--bone);text-decoration:none;font-weight:500;font-size:15.5px;letter-spacing:.03em;text-transform:uppercase}
+nav.main a:hover{text-decoration:underline}
+.hd-phone{color:var(--bone);font-weight:600;text-decoration:none;white-space:nowrap;font-variant-numeric:tabular-nums}
+.hd-cta{margin-left:4px}
+@media(max-width:900px){nav.main{display:none}.hd-phone{display:none}}
+
+/* ---------- hero: split panel / photo, nothing over the photo ---------- */
+.hero{background:var(--graphite);color:var(--bone);display:grid;grid-template-columns:45fr 55fr}
+.hero-panel{padding:52px 44px 40px;display:flex;flex-direction:column;align-items:flex-start}
+.hero-brand{font-family:"Barlow Condensed";font-weight:600;font-size:21px;letter-spacing:.14em;color:var(--bone)}
+.hero-kicker{margin:6px 0 26px;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--concrete)}
+.hero h1{color:var(--bone);font-size:56px;margin:0 0 16px}
+.hero p.lede{font-size:18.5px;color:#E7E4DD;max-width:480px;margin:0 0 24px}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.hero-phone{color:var(--bone);font-size:19px;font-weight:600;text-decoration:none;font-variant-numeric:tabular-nums}
+.hero-phone:hover{text-decoration:underline}
+.hero-facts{display:flex;gap:0;margin-top:auto;padding-top:30px;width:100%}
+.hero-facts>div{flex:1;padding:12px 14px 2px;border-top:2px solid var(--line)}
+.hero-facts>div+div{border-left:1px solid var(--line)}
+.hero-facts strong{display:block;font-family:"Barlow Condensed";font-weight:600;font-size:23px;text-transform:uppercase;color:var(--bone);line-height:1.1}
+.hero-facts span{font-size:13px;color:var(--concrete);text-transform:uppercase;letter-spacing:.05em;font-weight:500}
+.hero-media{display:flex;flex-direction:column;background:var(--graphite);min-height:420px}
+.hero-media video{flex:1 1 auto;width:100%;min-height:0;object-fit:cover;display:block;background:var(--graphite)}
+.hero-vbar{background:var(--steel);border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px;padding:10px}
+.hv-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:transparent;color:var(--bone);border:1px solid var(--line);border-radius:2px;padding:10px 14px;min-height:48px;font-family:"Barlow",sans-serif;font-weight:600;font-size:13.5px;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;scroll-margin-top:96px;scroll-margin-bottom:128px}
+.hv-btn:hover{border-color:var(--concrete)}
+.hv-btn svg{width:12px;height:12px;flex:none}
+.hv-btn .hv-ic-pause{display:none}
+.hv-btn.playing .hv-ic-pause{display:block}
+.hv-btn.playing .hv-ic-play{display:none}
+.hv-step.active{background:var(--brass);border-color:var(--brass);color:var(--graphite)}
+.hv-sep{flex:1 1 auto}
+.hero-facts-m{display:none}
+@media(max-width:860px){
+  .hero{grid-template-columns:1fr}
+  .hero-panel{padding:34px 20px 28px;order:1}
+  .hero h1{font-size:38px}
+  .hero p.lede{font-size:17px}
+  .hero-panel .hero-facts{display:none}
+  .hero-media{order:2;min-height:0}
+  .hero-media video{flex:none;height:auto;aspect-ratio:16/9}
+  .hero-vbar{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;position:relative;z-index:3}
+  .hero-vbar .hv-sep{display:none}
+  .hero-vbar .hv-btn{width:100%;min-width:0;scroll-margin-bottom:190px;padding:10px 4px}
+  .hero-vbar #hvPlay{grid-column:1/3}
+  .hero-vbar #hvReplay{grid-column:3/5}
+  .hero-vbar .hv-step{grid-column:auto;font-size:12.5px}
+  .hero-facts-m{display:flex;order:3;padding:6px 20px 22px}
+}
+
+/* ---------- lower real-model videos ---------- */
+.real-videos{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.real-video{background:var(--graphite);border:1px solid var(--line);border-radius:2px;overflow:hidden}
+.real-video video{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:var(--graphite)}
+.real-video .rv-b{padding:16px 18px 18px}
+.real-video h3{color:var(--bone);font-size:24px;margin:0 0 4px}
+.real-video p{margin:0;color:#E7E4DD;font-size:15px}
+.frame-video{background:var(--steel);border:1px solid var(--line);border-radius:2px;overflow:hidden;margin-bottom:24px}
+.frame-video video{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:var(--graphite)}
+.frame-video .rv-b{padding:16px 18px 18px}
+.frame-video h3{color:var(--bone);font-size:24px;margin:0 0 4px}
+.frame-video p{margin:0;color:#E7E4DD;font-size:15px}
+@media(max-width:760px){.real-videos{grid-template-columns:1fr}}
+
+/* ---------- promo strip ---------- */
+.promo-strip{background:var(--steel);color:var(--bone);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.promo-in{display:flex;align-items:center;gap:24px;padding-top:18px;padding-bottom:18px}
+.promo-in img{width:210px;height:120px;object-fit:cover;flex:none;border:1px solid var(--line)}
+.promo-b{flex:1;min-width:200px}
+.promo-label{margin:0 0 2px;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--concrete)}
+.promo-b h3{color:var(--bone);font-size:26px;margin:0 0 2px}
+.promo-sz{margin:0;font-size:14.5px;color:#E7E4DD}
+.promo-prices{display:flex;gap:26px;align-items:flex-start}
+.promo-prices small{display:block;font-size:11.5px;color:var(--concrete);font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+.promo-prices .tp{font-size:29px;font-weight:600;color:var(--bone);line-height:1.1}
+.promo-prices .mp{font-size:20px;font-weight:600;color:var(--bone)}
+.promo-note{margin:2px 0 0;font-size:13px;color:#E7E4DD;font-weight:500}
+.promo-cta{flex:none;text-align:left}
+.demo-tag{font-size:12px;color:#8E9089;margin:8px 0 0;max-width:230px}
+@media(max-width:860px){
+  .promo-in{flex-wrap:wrap;gap:14px}
+  .promo-in img{width:120px;height:84px}
+  .promo-cta{width:100%}
+  .promo-cta .btn{width:100%}
+  .demo-tag{max-width:none}
+}
+
+/* ---------- quoter shell ---------- */
+.quoter{background:var(--bone)}
+.stepper{position:sticky;top:55px;z-index:55;background:var(--bone);border-bottom:1px solid var(--concrete);padding:10px 0}
+.stepper-in{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 16px;max-width:1200px;margin:0 auto}
+.stepper-in::-webkit-scrollbar{display:none}
+.step-chip{flex:1 0 auto;display:flex;align-items:center;gap:8px;background:var(--bone);border:1px solid var(--concrete);border-radius:2px;padding:8px 14px;font-weight:500;font-size:14px;color:var(--asphalt2);text-decoration:none;min-height:44px}
+.step-chip .n{width:24px;height:24px;border-radius:2px;background:var(--bone2);display:grid;place-items:center;font-size:13px;font-weight:600;color:var(--graphite);flex:none}
+.step-chip.active{border-color:var(--brass);color:var(--graphite)}
+@media(max-width:760px){
+  .stepper-in{flex-wrap:wrap;overflow-x:visible}
+  .step-chip{flex:1 1 30%;justify-content:center;padding:8px 6px;font-size:13.5px}
+  .qstep{scroll-margin-top:225px}
+}
+.step-chip.active .n{background:var(--brass);color:var(--graphite)}
+.qstep{padding:36px 0 8px;scroll-margin-top:130px}
+.qstep h2{font-size:32px;margin:0 0 6px}
+.card{background:var(--bone);border:1px solid var(--concrete);border-radius:2px}
+.card-lg{border-radius:2px}
+.pad{padding:20px}
+.field-label{font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.06em;margin:0 0 8px;color:var(--asphalt2)}
+
+/* models in quoter */
+.model-feature{display:grid;grid-template-columns:1.1fr .9fr;background:var(--bone);border:1px solid var(--concrete);border-radius:2px;overflow:hidden;cursor:pointer;text-align:left;width:100%;padding:0;color:inherit}
+.model-feature img{width:100%;height:100%;min-height:230px;object-fit:cover}
+.model-feature .mf-b{padding:22px}
+.model-feature h3{font-size:28px;margin:6px 0 4px}
+.model-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-top:14px}
+.model-mini{background:var(--bone);border:1px solid var(--concrete);border-radius:2px;overflow:hidden;cursor:pointer;text-align:left;padding:0;color:inherit;width:100%}
+.model-mini img{width:100%;height:110px;object-fit:cover}
+.model-mini .mm-b{padding:12px 14px 14px}
+.model-mini h3{font-size:20px;margin:0 0 2px}
+.model-mini p{margin:0;font-size:13.5px;color:var(--asphalt2);line-height:1.4}
+.model-mini.sel,.model-feature.sel{border:2px solid var(--brass)}
+.mfrom{margin-top:8px;font-weight:600;font-size:16px;color:var(--graphite)}
+.mfrom small{display:block;color:var(--asphalt2);font-size:13px}
+@media(max-width:700px){.model-feature{grid-template-columns:1fr}.model-feature img{min-height:170px}}
+
+/* size */
+.size-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:760px){.size-grid{grid-template-columns:1fr}}
+.chip-row{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--concrete);background:var(--bone);color:var(--graphite);border-radius:2px;padding:10px 6px;min-width:58px;flex:1 0 58px;font-weight:600;font-size:16px;cursor:pointer;min-height:48px}
+.chip.sel{border:2px solid var(--brass)}
+.size-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.stat{background:var(--bone);border:1px solid var(--concrete);border-radius:2px;padding:10px 12px}
+.stat small{display:block;color:var(--asphalt2);font-size:12px;text-transform:uppercase;letter-spacing:.05em;font-weight:600}
+.stat strong{font-size:19px;color:var(--graphite);font-weight:600}
+.size-visual{display:flex;align-items:flex-end;gap:20px;background:var(--bone);border:1px solid var(--concrete);border-radius:2px;padding:16px;min-height:150px;overflow:hidden}
+
+/* plan */
+.plan-grid{display:grid;grid-template-columns:390px 1fr;gap:16px;align-items:start}
+@media(max-width:920px){.plan-grid{grid-template-columns:1fr}}
+.wall-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.wall-tab{border:1px solid var(--concrete);background:var(--bone);border-radius:2px;padding:10px;font-weight:600;cursor:pointer;color:var(--graphite);font-size:15px;min-height:48px;font-family:"Barlow Condensed";text-transform:uppercase;letter-spacing:.04em}
+.wall-tab small{display:block;font-weight:500;font-size:12px;color:var(--asphalt2);font-family:"Barlow"}
+.wall-tab.sel{border:2px solid var(--brass)}
+.type-list{display:grid;gap:8px;margin-bottom:14px}
+.type-btn{display:flex;align-items:center;gap:10px;border:1px solid var(--concrete);background:var(--bone);border-radius:2px;padding:9px 12px;cursor:pointer;text-align:left;color:inherit;width:100%;min-height:48px}
+.type-btn.sel{border:2px solid var(--brass)}
+.type-btn b{font-size:15px;font-weight:600}
+.type-btn .pr{margin-left:auto;font-weight:600;color:var(--graphite);white-space:nowrap}
+.type-btn small{display:block;color:var(--asphalt2);font-weight:500;font-size:12.5px}
+input[type=range]{width:100%;accent-color:var(--brass);min-height:36px}
+.adj-row{display:flex;gap:8px;align-items:stretch;margin:8px 0 12px}
+.adj-btn{flex:0 0 52px;border:1px solid var(--concrete);background:var(--bone);border-radius:2px;font-size:20px;font-weight:600;color:var(--graphite);cursor:pointer;min-height:48px}
+.dist-box{flex:1;border:1px solid var(--concrete);border-radius:2px;display:flex;align-items:center;justify-content:center;gap:6px;padding:6px;background:var(--bone)}
+.dist-box input{width:52px;border:0;background:transparent;font:inherit;font-weight:600;font-size:17px;text-align:center;color:var(--graphite)}
+.dist-box span{font-weight:500;color:var(--asphalt2);font-size:14px}
+select.inp,input.inp{width:100%;border:1px solid var(--concrete);border-radius:2px;padding:11px 12px;font:inherit;background:var(--bone);color:var(--graphite);min-height:48px}
+.plan-svg-wrap{background:var(--bone);border:1px solid var(--concrete);border-radius:6px;padding:8px;touch-action:none}
+.plan-svg-wrap svg{display:block}
+.op-rect{cursor:grab}
+.op-rect:active{cursor:grabbing}
+.plan-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--asphalt2);margin-top:8px}
+.plan-legend i{display:inline-block;width:14px;height:7px;border-radius:2px;margin-right:6px;vertical-align:middle}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--asphalt2);padding:8px;border-bottom:2px solid var(--concrete)}
+td{padding:9px 8px;border-bottom:1px solid var(--concrete);vertical-align:top}
+tr:last-child td{border-bottom:0}
+.rm-btn{background:none;border:0;color:#7C2D1E;font-weight:600;cursor:pointer;padding:8px;min-height:40px;font-size:14px}
+.msg{border-radius:2px;padding:10px 14px;font-size:14.5px;margin-top:10px;display:none}
+.msg.err{display:block;background:var(--bone);color:#7C2D1E;border:1px solid #7C2D1E}
+.msg.ok{display:block;background:var(--bone);color:var(--graphite);border:1px solid var(--graphite)}
+.elev-wrap{background:var(--bone2);border-radius:2px;padding:10px 6px 0;border:1px solid var(--concrete)}
+.table-scroll{overflow-x:auto}
+.stars{color:var(--concrete);font-size:16px;letter-spacing:2px}
+/* clean quote summary (customer document, on screen) */
+.qs{background:#fff;border:1px solid var(--concrete);border-radius:2px;padding:18px;margin-top:12px;text-align:left}
+.qs-head{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;border-bottom:2px solid var(--graphite);padding-bottom:12px;margin-bottom:12px}
+.qs-head strong{font-family:"Barlow Condensed";font-size:24px;text-transform:uppercase;letter-spacing:.02em;line-height:1.05}
+.qs-head span{display:block;font-size:13px;color:var(--asphalt2);font-weight:500}
+.qs-no{font-family:"Barlow Condensed";font-size:22px;font-weight:600;color:var(--graphite);text-align:right}
+.qs-no small{display:block;font-family:"Barlow";font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--asphalt2);font-weight:600}
+.qs-row{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:1px solid var(--bone2)}
+.qs-row:last-child{border-bottom:0}
+.qs-row dt{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--asphalt2);font-weight:600;padding-top:2px;flex:0 0 118px}
+.qs-row dd{margin:0;flex:1;font-size:15.5px}
+.qs-row dd ul{margin:0;padding-left:18px}
+.qs-total{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;background:var(--graphite);color:var(--bone);padding:14px 16px;margin-top:14px;border-radius:2px}
+.qs-total b{font-family:"Barlow Condensed";font-size:26px;text-transform:uppercase}
+.qs-total span{display:block;font-size:13px;color:#E7E4DD}
+.qs-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.qs-actions .btn{flex:1;min-width:180px}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="hd-in">
+    <a class="logo" href="#top">Shed<b>4</b>Less</a>
+    <nav class="main" aria-label="Main">
+      <a href="#sheds">Sheds</a><a href="#steel">Steel Buildings</a><a href="#premium">Premium</a><a href="#financing">Financing</a><a href="#locations">Locations</a>
+    </nav>
+    <a class="hd-phone" href="tel:+18634002864">(863) 400-2864</a>
+    <a class="btn btn-org hd-cta" href="#quoter" style="min-height:44px;padding:9px 18px">Build my shed</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-panel">
+    <div class="hero-brand">SHED4LESS</div>
+    <p class="hero-kicker">Sheds · Steel Buildings · Central Florida</p>
+    <h1>Built for Florida weather. Priced before you call.</h1>
+    <p class="lede">Build it online, see the price while you design, put it in your own yard photo, and reserve it with $0 down rent-to-own. No trip to the lot. No &ldquo;call for a quote.&rdquo;</p>
+    <div class="hero-ctas">
+      <a class="btn btn-org" href="#quoter">Build my shed</a>
+      <a class="btn btn-outline-w" href="#yard">See it in my yard</a>
+    </div>
+    <a class="hero-phone" href="tel:+18634002864">(863) 400-2864</a>
+    <div class="hero-facts">
+      <div><strong>6</strong><span>Florida locations</span></div>
+      <div><strong>170 MPH</strong><span>Wind rating</span></div>
+      <div><strong>$0 down</strong><span>Rent-to-own</span></div>
+    </div>
+  </div>
+  <div class="hero-media">
+    <video id="heroVideo" poster="a/a6a69eb8b4.jpg" muted playsinline preload="metadata" aria-label="Video: exploded view of a gray steel framing shed with horizontal metal siding in a backyard with grass and a tree, the dark gable roof lifts off, the white door and window come out, the gray siding peels away panel by panel, the wrap separates, the galvanized steel framing with X bracing stands alone on the wood base, then it all reassembles into the finished shed">
+      <source src="a/572490f9cb.mp4" type="video/mp4">
+    </video>
+    <div class="hero-vbar" role="group" aria-label="Assembly video controls">
+      <button type="button" class="hv-btn" id="hvPlay" aria-label="Play or pause the assembly video"><svg class="hv-ic-play" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg><svg class="hv-ic-pause" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="1" width="3" height="10" fill="currentColor"/><rect x="7" y="1" width="3" height="10" fill="currentColor"/></svg><span id="hvPlayLabel">Play</span></button>
+      <button type="button" class="hv-btn" id="hvReplay">Replay the build</button>
+      <span class="hv-sep" aria-hidden="true"></span>
+      <button type="button" class="hv-btn hv-step active" data-seek="2.8" aria-pressed="true">Roof</button>
+      <button type="button" class="hv-btn hv-step" data-seek="3.6" aria-pressed="false">Siding</button>
+      <button type="button" class="hv-btn hv-step" data-seek="5.2" aria-pressed="false">Frame</button>
+      <button type="button" class="hv-btn hv-step" data-seek="9.7" aria-pressed="false">Done</button>
+    </div>
+  </div>
+  <div class="hero-facts hero-facts-m">
+    <div><strong>6</strong><span>Florida locations</span></div>
+    <div><strong>170 MPH</strong><span>Wind rating</span></div>
+    <div><strong>$0 down</strong><span>Rent-to-own</span></div>
+  </div>
+</section>
+
+<!-- PROMO STRIP: the Classic Bungalow build, its own band below the hero -->
+<section class="promo-strip" aria-label="Start with this build">
+  <div class="wrap promo-in">
+    <img src="a/72c82db2c5.webp" alt="The real Classic Bungalow, wood-grain finish, white glass door and two windows with shutters">
+    <div class="promo-b">
+      <p class="promo-label">Start with this build · Most popular</p>
+      <h3>Classic Bungalow · 12 × 24</h3>
+      <p class="promo-sz">288 sq ft · gable roof · 84 in walls · 170 MPH</p>
+    </div>
+    <div class="promo-prices">
+      <div><small>Reference price</small><span class="tp" id="heroPrice">$8,128</span></div>
+      <div><small>Rent-to-own</small><span class="mp" id="heroRto">$376/mo</span></div>
+      <p class="promo-note">$0 down · no credit check</p>
+    </div>
+    <div class="promo-cta">
+      <button class="btn btn-org" id="promoBuildBtn" type="button">Build this one</button>
+      <p class="demo-tag">Reference/demo prices, final price grid set by Shed4Less.</p>
+    </div>
+  </div>
+</section>
+
+<main>
+<!-- QUOTER -->
+<div class="quoter" id="quoter">
+  <nav class="stepper" aria-label="Quoter steps"><div class="stepper-in" id="stepper">
+    <a class="step-chip active" href="#q-model"><span class="n">1</span> Model</a>
+    <a class="step-chip" href="#q-size"><span class="n">2</span> Size</a>
+    <a class="step-chip" href="#q-plan"><span class="n">3</span> Floor plan</a>
+    <a class="step-chip" href="#q-options"><span class="n">4</span> Options &amp; site</a>
+    <a class="step-chip" href="#yard"><span class="n">5</span> See it in my yard</a>
+    <a class="step-chip" href="#q-price"><span class="n">6</span> Price &amp; financing</a>
+    <a class="step-chip" href="#q-close"><span class="n">7</span> Reserve</a>
+  </div></nav>
+  <div class="wrap">
+
+  <!-- STEP 1 MODEL -->
+  <section class="qstep" id="q-model">
+    <h2>Step 1 · Pick your model</h2>
+    <p class="sec-sub">The six shed lines Shed4Less sells today, built by Superior Sheds of Florida. Every model shows its starting reference price and monthly payment, the two numbers most shed sites make you call for.</p>
+    <div id="modelFeatured"></div>
+    <div class="model-list" id="modelList"></div>
+  </section>
+
+  <!-- STEP 2 SIZE -->
+  <section class="qstep" id="q-size">
+    <h2>Step 2 · Pick your size</h2>
+    <p class="sec-sub">Real ranges from the manufacturer's spec sheets. The price in the bar updates with every tap.</p>
+    <div class="card card-lg pad">
+      <div class="size-grid">
+        <div>
+          <p class="field-label">Width (front wall)</p>
+          <div class="chip-row" id="widthChips"></div>
+          <p class="field-label" style="margin-top:20px">Length (side walls)</p>
+          <div class="chip-row" id="lengthChips"></div>
+          <div class="size-stats">
+            <div class="stat"><small>Floor area</small><strong id="stSqft">288 sq ft</strong></div>
+            <div class="stat"><small>Sidewall height</small><strong id="stHeight">84 in</strong></div>
+            <div class="stat"><small>Wind rating</small><strong id="stWind">170 MPH</strong></div>
+          </div>
+        </div>
+        <div>
+          <p class="field-label">How big is that, really?</p>
+          <div class="size-visual" id="sizeVisual"></div>
+          <p class="note-sm" style="margin-top:10px">Shown next to a full-size pickup (about 19 ft long). Most popular sellers: <strong>10×16, 10×20, 12×20 and the 12×24</strong>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 3 PLAN -->
+  <section class="qstep" id="q-plan">
+    <h2>Step 3 · Floor plan: doors &amp; windows</h2>
+    <p class="sec-sub">This is the paper worksheet your salesperson fills out at the lot, turned into a plan you draw yourself. <strong>Front</strong> faces the street or main access; <strong>Left</strong> and <strong>Right</strong> are defined looking at the shed from the Front. Drag any opening along its wall, or use the arrows. Every opening is recorded with its distance from the left corner of its wall, so your quote summary shows exactly where each door and window goes.</p>
+    <div class="plan-grid">
+      <div class="card pad">
+        <p class="field-label">1 · Which wall?</p>
+        <div class="wall-tabs" id="wallTabs">
+          <button class="wall-tab sel" data-wall="front">FRONT<small id="wt-front">12 ft wall</small></button>
+          <button class="wall-tab" data-wall="back">BACK<small id="wt-back">12 ft wall</small></button>
+          <button class="wall-tab" data-wall="left">LEFT SIDE<small id="wt-left">24 ft wall</small></button>
+          <button class="wall-tab" data-wall="right">RIGHT SIDE<small id="wt-right">24 ft wall</small></button>
+        </div>
+        <p class="field-label">2 · What goes there?</p>
+        <div class="type-list" id="typeList"></div>
+        <div id="typeExtra"></div>
+        <p class="field-label">3 · Distance from the left corner</p>
+        <input type="range" id="distRange" min="0.25" max="10" step="0.25" value="2" aria-label="Distance from corner in feet">
+        <div class="adj-row">
+          <button class="adj-btn" id="adjMinus" aria-label="Move opening 3 inches closer to the corner">‹</button>
+          <div class="dist-box"><input id="distFt" type="number" min="0" step="1" value="2" aria-label="Feet from corner"><span>ft</span><input id="distIn" type="number" min="0" max="11" step="1" value="0" aria-label="Inches from corner"><span>in</span></div>
+          <button class="adj-btn" id="adjPlus" aria-label="Move opening 3 inches farther from the corner">›</button>
+        </div>
+        <p class="note-sm" style="margin:0 0 12px">Measured to the edge of the opening, from the left corner of the <b id="distWall">FRONT</b> wall.</p>
+        <button class="btn btn-org" style="width:100%" id="addOpeningBtn">+ Place it on the plan</button>
+        <div class="msg" id="planMsg" role="status"></div>
+        <p class="note-sm" style="margin-top:12px">Included with every shed: <strong>1 standard door + 1 window</strong>, already on the plan. Drag them to move them, the system blocks anything that hits a corner or overlaps another opening, the check your salesperson does from memory today.</p>
+      </div>
+      <div>
+        <div class="card pad">
+          <p class="field-label" style="margin-bottom:10px">Top view: <span id="planTitle">Classic Bungalow · 12 × 24</span></p>
+          <div class="plan-svg-wrap" id="planSvgWrap"></div>
+          <div class="plan-legend"><span><i style="background:#1B1D1F"></i>Door</span><span><i style="background:#2A2D30"></i>Roll-up door</span><span><i style="background:#8E9089"></i>Window</span><span>Drag an opening along its wall to move it</span></div>
+        </div>
+        <div class="card pad" style="margin-top:16px">
+          <p class="field-label">What it looks like from the front</p>
+          <div class="elev-wrap" id="elevWrap"></div>
+          <p class="note-sm" style="margin:8px 2px 0">Live preview, colors from Step 4 apply here. Openings shown are the ones on the FRONT wall.</p>
+        </div>
+        <div class="card pad" style="margin-top:16px">
+          <p class="field-label">Your openings: where each door &amp; window goes</p>
+          <div class="table-scroll"><table>
+            <thead><tr><th>#</th><th>Opening</th><th>Wall</th><th>From corner</th><th>Details</th><th>Price</th><th></th></tr></thead>
+            <tbody id="openingsBody"></tbody>
+          </table></div>
+          <p class="note-sm" id="openingsEmpty" style="margin:10px 0 0"></p>
+          <p class="note-sm" style="margin:10px 0 0">These openings are included, in plain language, in your clean quote summary at Step 7, that summary is the document you keep, together with your yard render.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 4 OPTIONS -->
+  <section class="qstep" id="q-options">
+    <h2>Step 4 · Options, colors &amp; your site</h2>
+    <p class="sec-sub">Every option shows what it adds to the total <em>and</em> to the monthly payment. Slab and permit are always separate lines, never hidden inside the total.</p>
+    <div class="opt-grid" id="optGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px"></div>
+    <div class="card pad" style="margin-top:16px">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px">
+        <div><p class="field-label">Siding color</p><div class="swatches" data-sw="siding" style="display:flex;gap:10px;flex-wrap:wrap"></div></div>
+        <div><p class="field-label">Roof color</p><div class="swatches" data-sw="roof" style="display:flex;gap:10px;flex-wrap:wrap"></div></div>
+        <div><p class="field-label">Trim color</p><div class="swatches" data-sw="trim" style="display:flex;gap:10px;flex-wrap:wrap"></div></div>
+        <div><p class="field-label">Door color</p><div class="swatches" data-sw="door" style="display:flex;gap:10px;flex-wrap:wrap"></div></div>
+      </div>
+    </div>
+    <div class="card pad" style="margin-top:16px">
+      <p class="field-label">Your site</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px">
+        <div><label class="field-label" for="zipIn">Property ZIP code</label><input class="inp" id="zipIn" inputmode="numeric" maxlength="5" placeholder="e.g. 33801" value="33801"></div>
+        <div><label class="field-label" for="levelSel">Is the ground level?</label><select class="inp" id="levelSel"><option value="level">Yes, level ground</option><option value="slope">No, it slopes</option><option value="unsure">Not sure</option></select></div>
+        <div><label class="field-label" for="slabSel">Concrete slab</label><select class="inp" id="slabSel"><option value="no">No slab</option><option value="yes">Yes, pour a slab for me</option><option value="have">I already have one</option></select></div>
+        <div><label class="field-label" for="permitSel">Permit</label><select class="inp" id="permitSel"><option value="yes">Yes, handle my permit</option><option value="no">No, I'll handle it</option><option value="unsure">Not sure, advise me</option></select></div>
+      </div>
+      <p class="note-sm" style="margin:12px 0 0" id="siteNote">Slab and permit appear as their own lines in your price breakdown below.</p>
+    </div>
+  </section>
+
+  <!-- STEP 5 YARD RENDER -->
+  <section class="qstep" id="yard">
+    <h2>Step 5 · See it in my yard</h2>
+    <p class="sec-sub">Take a photo of the exact spot where the shed will go. We put your build on it, <span id="yardBuildLabel">Classic Bungalow 12 × 24</span>, so you can see the fit before you spend a dollar.</p>
+    <div class="card card-lg pad">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px" id="yardGrid">
+        <div>
+          <p class="field-label">1 · Your yard photo</p>
+          <div id="yardPreview" style="border:2px dashed var(--line);border-radius:2px;min-height:190px;display:grid;place-items:center;background:var(--bone);overflow:hidden">
+            <p class="note-sm" style="padding:20px;text-align:center;margin:0">No photo yet.<br>Upload one, or use our sample Florida yard.</p>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+            <label class="btn btn-pine" for="yardFile" style="cursor:pointer">Upload my yard photo</label>
+            <input type="file" id="yardFile" accept="image/*" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">
+            <button class="btn btn-line" id="yardSampleBtn">Use the sample yard</button>
+          </div>
+          <div class="msg" id="yardMsg" role="status"></div>
+          <p class="field-label" style="margin-top:20px">2 · Verify your mobile to receive the render</p>
+          <p class="note-sm" style="margin:0 0 10px">Your render is made for your phone number only, that's what keeps it yours. No verified phone, no render.</p>
+          <div id="phoneStep">
+            <label class="field-label" for="phoneIn">Mobile phone</label>
+            <div style="display:flex;gap:10px;flex-wrap:wrap"><input class="inp" id="phoneIn" type="tel" autocomplete="tel" placeholder="(863) 555-0100" style="flex:1;min-width:180px"><button class="btn btn-org" id="sendCodeBtn">Text me the code</button></div>
+          </div>
+          <div id="codeStep" style="display:none">
+            <label class="field-label" for="codeIn">Enter the 6-digit code</label>
+            <div style="display:flex;gap:10px;flex-wrap:wrap"><input class="inp" id="codeIn" inputmode="numeric" maxlength="6" placeholder="6-digit code" style="flex:1;min-width:150px;letter-spacing:.3em;font-weight:700"><button class="btn btn-org" id="verifyBtn">Verify &amp; show my render</button></div>
+            <p class="note-sm" id="demoCodeNote" style="margin-top:8px"></p>
+            <div class="msg" id="codeMsg" role="status"></div>
+          </div>
+          <div id="verifiedStep" style="display:none">
+            <p style="font-weight:700;color:var(--grass);margin:0 0 10px">✓ Phone verified, your render is unlocked.</p>
+            <button class="btn btn-org" id="genRenderBtn">Generate my render</button>
+          </div>
+        </div>
+        <div>
+          <p class="field-label">Your render</p>
+          <div id="renderPanel" style="position:relative;border-radius:2px;overflow:hidden;background:var(--pine);min-height:300px;display:grid;place-items:center">
+            <p style="color:#8E9089;text-align:center;padding:28px;margin:0" id="renderPlaceholder">Your shed, on your yard photo,<br>appears here after phone verification.</p>
+            <div id="renderLoading" style="display:none;text-align:center;color:var(--bone);padding:28px"><div class="spin" aria-hidden="true"></div><p style="margin:12px 0 0;font-weight:600">Placing your shed in the yard…</p></div>
+            <div id="renderOut" style="display:none;width:100%">
+              <div id="renderStage" style="position:relative;overflow:hidden">
+                <img id="renderYardImg" alt="Your yard photo" style="width:100%;height:340px;object-fit:cover;display:block">
+                <div id="renderShadow" aria-hidden="true"></div>
+                <div id="shedWrap" tabindex="0" role="slider" aria-label="Your shed on your yard photo. Drag it to move it, or use the arrow keys. Plus and minus change its size." aria-valuemin="28" aria-valuemax="88" aria-valuenow="56" aria-valuetext="Shed size on photo">
+                  <div id="shedFlip">
+                    <img id="renderShedImg" alt="Your chosen shed, placed on your yard photo" draggable="false">
+                    <div id="shedTint" aria-hidden="true"></div>
+                  </div>
+                </div>
+              </div>
+              <span id="renderCaption" style="display:block;background:var(--graphite);color:var(--bone);font-size:13px;font-weight:600;padding:6px 10px"></span>
+              <div id="shedControls" style="background:#E7E4DD;padding:12px 16px 2px">
+                <p style="margin:0 0 8px;font-size:14px;color:var(--asphalt2)"><strong style="color:var(--graphite)">Make it yours:</strong> drag the shed to the exact spot where it will go, and slide to match its real size on the ground. Change the model, size or siding color in the steps above and this render follows.</p>
+                <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+                  <label for="shedScale" style="font-size:12.5px;font-weight:700;color:var(--graphite);letter-spacing:.04em">SHED SIZE ON PHOTO</label>
+                  <input type="range" id="shedScale" min="28" max="88" step="1" value="56" style="flex:1;min-width:130px;accent-color:var(--brass)">
+                  <button class="btn btn-line" id="shedFlipBtn" type="button" style="min-height:40px;padding:6px 14px">Flip view</button>
+                  <button class="btn btn-line" id="shedResetBtn" type="button" style="min-height:40px;padding:6px 14px">Reset position</button>
+                </div>
+              </div>
+              <p style="margin:0;padding:12px 16px 4px;font-size:14px;color:var(--asphalt2);background:#E7E4DD">Preview visualization, your chosen model from its real catalog photo, tinted with your siding color. Final fit and measurements confirmed by your salesperson.</p>
+            </div>
+          </div>
+          <div id="renderActions" style="display:none;margin-top:14px">
+            <div style="display:grid;gap:10px">
+              <a class="btn btn-org" href="#q-close">1 · Reserve this build with a deposit</a>
+              <a class="btn btn-pine" href="#locations">2 · Book a lot visit to see it in person</a>
+              <a class="btn btn-line" href="tel:+18634002864">3 · Talk to my salesperson</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 6 PRICE -->
+  <section class="qstep" id="q-price">
+    <h2>Step 6 · Your price &amp; financing</h2>
+    <p class="sec-sub">The full price, line by line, the way it should always be shown. Delivery, slab and permit are their own lines.</p>
+    <div style="display:grid;grid-template-columns:1.12fr .88fr;gap:16px;align-items:start" id="priceGrid">
+      <div class="card pad">
+        <p class="field-label">Itemized price</p>
+        <div id="breakdown"></div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;padding:14px 0 2px;border-top:2px solid var(--pine);margin-top:6px">
+          <span style="font-family:Barlow Condensed;font-size:20px;text-transform:uppercase;color:var(--pine)">Total</span>
+          <span id="totalBig" style="font-size:30px;font-weight:700;color:var(--orange-d)">$0</span>
+        </div>
+        <p class="note-sm" style="margin:6px 0 0">Reference/demo prices, final price grid set by Shed4Less. Price valid 7 days once confirmed. Taxes calculated at checkout where applicable.</p>
+      </div>
+      <div class="card pad" style="background:var(--pine);color:var(--bone);border-color:var(--pine)">
+        <h3 style="color:var(--bone);font-size:23px;margin:0 0 2px">Rent-to-own · <span style="color:#8E9089">$0 down</span></h3>
+        <div style="font-size:30px;font-weight:700;color:var(--brass);line-height:1.1"><span id="rtoBig">$0</span><span style="font-size:17px;color:#8E9089">/mo</span></div>
+        <p style="margin:4px 0 0;color:#8E9089;font-size:14.5px" id="rtoLine">36 months · no credit check · through RTO National</p>
+        <div style="display:flex;gap:8px;margin:14px 0" id="termRow">
+          <button class="term-btn sel" data-term="36">36 mo</button>
+          <button class="term-btn" data-term="48">48 mo</button>
+          <button class="term-btn" data-term="60">60 mo</button>
+        </div>
+        <p style="margin:0 0 6px;font-size:15px" id="rtoTotalLine"></p>
+        <label style="font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:#8E9089;font-weight:700" for="downIn">Down payment (optional)</label>
+        <input type="number" id="downIn" min="0" step="50" value="0" style="width:100%;background:#2A2D30;border:1.5px solid var(--line-d);color:#E7E4DD;border-radius:2px;padding:11px;font:inherit;margin-top:4px;min-height:48px">
+        <a class="btn btn-org" href="https://www.rtonational.com/apply/d56f0b94-d9eb-4f85-a1a0-5cc041d197c0" target="_blank" rel="noopener" style="width:100%;margin-top:14px">Apply for rent-to-own</a>
+        <p style="font-size:12.5px;color:#8E9089;margin:10px 0 0">Estimate only, final approval and terms come from RTO National, the program Shed4Less already offers. No credit check. Pay it off early any time.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 7 CLOSE -->
+  <section class="qstep" id="q-close">
+    <h2>Step 7 · Reserve it, save it, or send it</h2>
+    <p class="sec-sub">Three ways to close. Your design, plan included, is saved either way, and a named salesperson sees exactly what you built.</p>
+    <div class="card card-lg pad">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px" id="closeForm">
+        <div><label class="field-label" for="custName">Full name</label><input class="inp" id="custName" placeholder="Your name" autocomplete="name"></div>
+        <div><label class="field-label" for="custPhone">Cell phone</label><input class="inp" id="custPhone" placeholder="(863) 555-0100" autocomplete="tel"></div>
+        <div><label class="field-label" for="custEmail">Email</label><input class="inp" id="custEmail" type="email" placeholder="you@email.com" autocomplete="email"></div>
+        <div><label class="field-label" for="custAddr">Site address</label><input class="inp" id="custAddr" placeholder="Street, city, ZIP" autocomplete="street-address"></div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:18px">
+        <div style="border:1px solid #8E9089;border-radius:2px;padding:16px">
+          <h3 style="margin:0 0 4px;font-size:20px">1 · Reserve with a $500 deposit</h3>
+          <p class="note-sm" style="margin:0 0 12px">Demo checkout, no card is charged on this page.</p>
+          <div style="display:grid;gap:10px">
+            <input class="inp" id="cardNum" inputmode="numeric" placeholder="Card number" aria-label="Card number (demo)">
+            <div style="display:flex;gap:10px"><input class="inp" id="cardExp" placeholder="MM / YY" aria-label="Card expiry (demo)"><input class="inp" id="cardCvc" inputmode="numeric" placeholder="CVC" aria-label="Card CVC (demo)"></div>
+            <label style="display:flex;gap:10px;align-items:flex-start;font-size:14.5px;cursor:pointer"><input type="checkbox" id="esignChk" style="width:22px;height:22px;accent-color:var(--orange);flex:none;margin-top:2px"><span>I confirm this design and floor plan, and I authorize the $500 deposit to reserve my build. <em>(Demo e-sign)</em></span></label>
+            <button class="btn btn-org" id="depositBtn" style="width:100%">Pay $500 deposit &amp; reserve</button>
+          </div>
+        </div>
+        <div style="display:grid;gap:16px;align-content:start">
+          <div style="border:1.5px solid var(--line);border-radius:2px;padding:16px">
+            <h3 style="margin:0 0 4px;font-size:20px">2 · Save my quote</h3>
+            <p class="note-sm" style="margin:0 0 12px">Get a quote number and your clean quote summary, the document you keep, together with your yard render. Download it as a PDF or copy it.</p>
+            <button class="btn btn-pine" id="saveBtn" style="width:100%">Save my quote</button>
+            <div style="display:flex;gap:10px;margin-top:10px"><button class="btn btn-line" id="copyBtn" style="flex:1">Copy summary</button><button class="btn btn-line" id="dlBtn" style="flex:1">Download quote summary (PDF)</button></div>
+          </div>
+          <div style="border:1.5px solid var(--line);border-radius:2px;padding:16px">
+            <h3 style="margin:0 0 4px;font-size:20px">3 · Send it to my location</h3>
+            <p class="note-sm" style="margin:0 0 12px">Or pay over time, apply for rent-to-own with RTO National and keep your saved quote right here.</p>
+            <label class="field-label" for="locSel">My location</label>
+            <select class="inp" id="locSel">
+              <option>North Lakeland</option><option>South Lakeland</option><option>Auburndale</option><option>Bartow</option><option>Plant City</option><option>Hernando</option>
+            </select>
+            <button class="btn btn-pine" id="sendLocBtn" style="width:100%;margin-top:10px">Send my design to this location</button>
+            <a class="btn btn-org" href="https://www.rtonational.com/apply/d56f0b94-d9eb-4f85-a1a0-5cc041d197c0" target="_blank" rel="noopener" style="width:100%;margin-top:10px">Apply for rent-to-own instead</a>
+          </div>
+        </div>
+      </div>
+      <div id="quoteOut" style="display:none;margin-top:18px;border:2px solid var(--grass);background:#E7E4DD;border-radius:2px;padding:18px">
+        <h3 id="quoteTitle" style="margin:0 0 6px;font-size:23px">Quote saved</h3>
+        <p style="margin:0" id="quoteText"></p>
+        <div id="quoteSummaryView"></div>
+        <div class="qs-actions" id="quoteActions" style="display:none">
+          <button class="btn btn-org" id="dlBtn2" type="button">Download quote summary (PDF)</button>
+          <button class="btn btn-line" id="copyBtn2" type="button">Copy summary</button>
+        </div>
+        <p class="note-sm" style="margin:10px 0 0">What happens next: a specialist confirms door and window placement with you, and then your order details go to production. Keep this summary together with your yard render. Demo only, no payment is charged and nothing is sent from this page.</p>
+      </div>
+    </div>
+  </section>
+  </div>
+</div>
+
+<!-- YARD TEASER -->
+<section class="sec sec-pine" style="padding:40px 0">
+  <div class="wrap" style="display:flex;gap:24px;align-items:center;flex-wrap:wrap">
+    <img src="a/fd514600c8.jpg" alt="An empty Florida backyard, ready for a shed" style="width:300px;max-width:100%;height:170px;object-fit:cover;border-radius:2px">
+    <div style="flex:1;min-width:260px">
+      <h2 style="font-size:28px;margin:0 0 6px">Not sure it fits? See it in your yard first.</h2>
+      <p style="margin:0 0 14px;color:#E7E4DD">Upload a photo of the spot, verify your phone, and get your build rendered right onto your yard, before you reserve.</p>
+      <a class="btn btn-org" href="#yard">See it in my yard</a>
+    </div>
+  </div>
+</section>
+
+<!-- MODELS CATALOG -->
+<section class="sec" id="sheds">
+  <div class="wrap">
+    <h2>The six shed models</h2>
+    <p class="sec-sub">The Superior Sheds line Shed4Less sells across Central Florida, state approved, built for Florida weather, and priced online right here.</p>
+    <div id="catalogList"></div>
+    <div class="real-videos" style="margin-top:8px">
+      <div class="real-video">
+        <video poster="a/b1cce25f64.jpg" muted loop playsinline controls preload="metadata" aria-label="Video: the real Cabana shed from the Shed4Less catalog, animated from its own photo, low silver metal hip roof, light gray lap siding, white double glass doors and wood-frame windows">
+          <source src="a/5880fd9d76.mp4" type="video/mp4">
+        </video>
+        <div class="rv-b">
+          <h3>The Cabana, the real one</h3>
+          <p>Low 84 in walls under a low-pitch metal hip roof, light gray lap siding, white double glass doors and wood-frame windows. 8, 10, 12 and 14 ft wide, up to 40 ft long · 170 MPH, with a 200 MPH Exposure D option.</p>
+        </div>
+      </div>
+      <div class="real-video">
+        <video poster="a/765d5e69ce.jpg" muted loop playsinline controls preload="metadata" aria-label="Video: the real Country Inn shed from the Shed4Less catalog, animated from its own photo, steeper roof with red Perma Tile finish and a wood front porch">
+          <source src="a/12d1d677b6.mp4" type="video/mp4">
+        </video>
+        <div class="rv-b">
+          <h3>The Country Inn, the real one</h3>
+          <p>Steeper roof with an overhang, shown with its red Perma Tile finish and wood front porch. 84 in walls · 8, 10, 12 and 14 ft wide, 8 to 40 ft long · 170 MPH Exposure C, with a 200 MPH Exposure D option.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STEEL -->
+<section class="sec sec-pine" id="steel">
+  <div class="wrap">
+    <h2>Steel buildings</h2>
+    <p class="sec-sub">Bigger than a shed? Garages, carports, shop-ports, RV covers and full custom steel, Florida Building Code approved, with turn-key installs by licensed pros.</p>
+    <img src="a/510150239e.jpg" alt="A steel carport structure installed in Florida" style="width:100%;height:300px;object-fit:cover;border-radius:2px;margin-bottom:24px">
+    <div class="frame-video">
+      <video poster="a/3f71de7c13.jpg" muted loop playsinline controls preload="metadata" aria-label="Video: walkthrough inside the steel framing system, galvanized framing with X bracing, the window and the plywood floor">
+        <source src="a/3c173f321a.mp4" type="video/mp4">
+      </video>
+      <div class="rv-b">
+        <h3>Inside the steel framing system</h3>
+        <p>A walk through the framing itself, galvanized steel studs, X bracing, the roof structure and the plywood floor. This is the structure system, shown on its own: it is not tied to any one catalog model.</p>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px">
+      <div style="background:#2A2D30;border:1px solid var(--line-d);border-radius:2px;padding:20px">
+        <h3 style="font-size:22px;margin:0 0 8px">Garages</h3>
+        <p style="margin:0;color:#E7E4DD">12 to 50 ft wide, up to 100 ft long. 14-gauge galvanized tubing with 29-gauge R panels. Vertical panels rated 170 MPH, horizontal 150 MPH. Insulation available.</p>
+      </div>
+      <div style="background:#2A2D30;border:1px solid var(--line-d);border-radius:2px;padding:20px">
+        <h3 style="font-size:22px;margin:0 0 8px">Carports, shop-ports &amp; RV covers</h3>
+        <p style="margin:0;color:#E7E4DD">Legs up to 20 ft. Three roof styles, Vertical A-Frame, Horizontal A-Frame and Classic, with side panels in 3 ft increments. Florida Building Code Approved.</p>
+      </div>
+      <div style="background:#2A2D30;border:1px solid var(--line-d);border-radius:2px;padding:20px">
+        <h3 style="font-size:22px;margin:0 0 8px">Custom steel structures</h3>
+        <p style="margin:0;color:#E7E4DD">From 12×16×6 to 60×100×20, in Classic, A-Frame and A-Frame Vertical styles. Full turn-key in Florida, permits and concrete handled by licensed pros.</p>
+      </div>
+    </div>
+    <div style="background:var(--bone);color:var(--asphalt);border-radius:2px;padding:22px;margin-top:20px">
+      <h3 style="font-size:22px;margin:0 0 4px">Big steel is quoted with a specialist</h3>
+      <p style="margin:0 0 14px">Reference pricing depends on your site, wind zone and concrete, so a specialist builds this quote with you. Leave your details and we start it in the same system as the shed quoter.</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px">
+        <input class="inp" id="steelName" placeholder="Your name" aria-label="Your name">
+        <input class="inp" id="steelPhone" type="tel" placeholder="Cell phone" aria-label="Cell phone">
+        <select class="inp" id="steelWhat" aria-label="What are you building"><option>Garage</option><option>Carport</option><option>Shop-port</option><option>RV cover</option><option>Custom steel structure</option></select>
+        <button class="btn btn-org" id="steelBtn">Talk to a specialist</button>
+      </div>
+      <p class="msg" id="steelMsg" role="status"></p>
+    </div>
+  </div>
+</section>
+
+<!-- PREMIUM -->
+<section class="sec" id="premium">
+  <div class="wrap">
+    <h2>Premium metal buildings</h2>
+    <p class="sec-sub">Turn-key packages with concrete and permits included, priced exactly as published, no games. These are real package prices.</p>
+    <img src="a/fce1ea41dc.jpg" alt="A premium metal building with two roll-up doors on a concrete slab" style="width:100%;height:280px;object-fit:cover;border-radius:2px;margin-bottom:24px">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px">
+      <div class="card pad">
+        <h3 style="font-size:24px;margin:0">The Ambassador</h3>
+        <div style="font-size:30px;font-weight:700;color:var(--graphite);margin:6px 0">$25,000</div>
+        <p style="margin:0">24×25×10 · 600 sq ft<br>2 garage doors 10×8 · 1 entry door 36×80 · 1 window<br><strong>Concrete and permits included.</strong></p>
+        <a class="btn btn-pine" href="#steel" style="margin-top:14px">Ask about the Ambassador</a>
+      </div>
+      <div class="card pad" style="border:1px solid #8E9089">
+        <span class="tagchip">Most popular package</span>
+        <h3 style="font-size:24px;margin:6px 0 0">The Imperial</h3>
+        <div style="font-size:30px;font-weight:700;color:var(--graphite);margin:6px 0">$50,000</div>
+        <p style="margin:0">30×40×14 · 1,200 sq ft<br>2 garage doors 12×12 · 1 entry door · 2 windows<br><strong>Concrete and permits included.</strong></p>
+        <a class="btn btn-org" href="#steel" style="margin-top:14px">Ask about the Imperial</a>
+      </div>
+      <div class="card pad">
+        <h3 style="font-size:24px;margin:0">The Continental</h3>
+        <div style="font-size:30px;font-weight:700;color:var(--graphite);margin:6px 0">$250,000</div>
+        <p style="margin:0">50×100×16 · 5,000 sq ft<br>2 front garage doors 14×14 · 1 entry door · 3 side doors 10×10<br><strong>Concrete and permits included.</strong></p>
+        <a class="btn btn-pine" href="#steel" style="margin-top:14px">Ask about the Continental</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINANCING -->
+<section class="sec sec-alt" id="financing">
+  <div class="wrap">
+    <h2>Financing: $0 down, no credit check</h2>
+    <p class="sec-sub">Shed4Less offers two programs, both run by RTO National. Apply right here, no need to leave and come back.</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:20px">
+      <div class="card pad"><h3 style="font-size:20px;margin:0 0 4px">1 · Pick your shed</h3><p style="margin:0">Build it in the quoter and watch the monthly payment next to the price.</p></div>
+      <div class="card pad"><h3 style="font-size:20px;margin:0 0 4px">2 · Choose your term</h3><p style="margin:0">36, 48 or 60 months. $0 down on sheds, no credit check.</p></div>
+      <div class="card pad"><h3 style="font-size:20px;margin:0 0 4px">3 · Apply &amp; own it</h3><p style="margin:0">Apply with RTO National in minutes. Pay it off early any time, it's yours at the end of the term.</p></div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px">
+      <div class="card pad" style="border-top:2px solid #8E9089">
+        <h3 style="font-size:23px;margin:0 0 4px">Rent To Own</h3>
+        <p style="margin:0 0 14px">The classic shed plan: $0 down, no credit check, terms of 36, 48 or 60 months through RTO National. Your payment is shown live in the quoter as you design.</p>
+        <a class="btn btn-org" href="https://www.rtonational.com/apply/d56f0b94-d9eb-4f85-a1a0-5cc041d197c0" target="_blank" rel="noopener">Apply for Rent To Own</a>
+      </div>
+      <div class="card pad" style="border-top:2px solid #8E9089">
+        <h3 style="font-size:23px;margin:0 0 4px">Backyard Financing</h3>
+        <p style="margin:0 0 14px">RTO National's second program at Shed4Less, for backyard projects that go beyond a standard shed. Same dealer, same simple application.</p>
+        <a class="btn btn-pine" href="https://www.rtonational.com/apply/45189cf4-27a2-4091-b697-8f6cfdf4c12c" target="_blank" rel="noopener">Apply for Backyard Financing</a>
+      </div>
+    </div>
+    <p style="margin-top:18px"><a class="btn btn-line" href="#q-price">Try the payment simulator in the quoter</a></p>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="sec" id="how">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <p class="sec-sub">Four steps, start to delivered, and you can watch every one of them happen.</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px">
+      <div class="card pad"><h3 style="font-size:20px;margin:0 0 4px">1 · Get your price online</h3><p style="margin:0">Design your shed and see the full itemized price and payment in minutes.</p></div>
+      <div class="card pad"><h3 style="font-size:20px;margin:0 0 4px">2 · See it in your yard</h3><p style="margin:0">Your build, rendered on a photo of your own yard, before you commit.</p></div>
+      <div class="card pad"><h3 style="font-size:20px;margin:0 0 4px">3 · Reserve with a deposit</h3><p style="margin:0">A $500 deposit locks your build and your price for 7 days.</p></div>
+      <div class="card pad"><h3 style="font-size:20px;margin:0 0 4px">4 · Track it in your panel</h3><p style="margin:0">Order and permit status, step by step, until it's standing in your yard.</p></div>
+    </div>
+    <div class="card pad" style="margin-top:16px">
+      <p class="field-label">Your customer panel: order timeline</p>
+      <div style="display:flex;gap:0;flex-wrap:wrap" id="timeline">
+        <div class="tl on"><i></i>Deposit received</div><div class="tl on"><i></i>Order confirmed</div><div class="tl"><i></i>Permit filed</div><div class="tl"><i></i>Permit approved</div><div class="tl"><i></i>Delivery scheduled</div><div class="tl"><i></i>Delivered</div>
+      </div>
+      <style>.tl{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14.5px;padding:8px 14px 8px 0;color:var(--asphalt2)}.tl i{width:16px;height:16px;border-radius:2px;border:3px solid var(--line);background:#E7E4DD;flex:none}.tl.on{color:var(--pine)}.tl.on i{border-color:var(--grass);background:var(--grass)}</style>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="sec sec-pine">
+  <div class="wrap">
+    <h2>What customers say</h2>
+    <p class="sec-sub"><span class="stars">★★★★★</span>&nbsp; 1,000+ happy customers across Central Florida, over 20+ years.</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px">
+      <figure style="margin:0;background:#2A2D30;border:1px solid var(--line-d);border-radius:2px;padding:20px">
+        <div class="stars" aria-hidden="true">★★★★★</div>
+        <blockquote style="margin:8px 0">John had a turn-key metal garage built, permits and concrete handled for him, start to finish. He recommends Shed4Less to anyone pricing a metal building.</blockquote>
+        <figcaption style="font-weight:700">John Petree <span style="color:#8E9089;font-weight:600">· turn-key metal garage</span></figcaption>
+      </figure>
+      <figure style="margin:0;background:#2A2D30;border:1px solid var(--line-d);border-radius:2px;padding:20px">
+        <div class="stars" aria-hidden="true">★★★★★</div>
+        <blockquote style="margin:8px 0">Brittney walked Mathew through the whole process from start to finish, picking the building, the paperwork, the delivery. Nothing left unclear.</blockquote>
+        <figcaption style="font-weight:700">Mathew Reyborn <span style="color:#8E9089;font-weight:600">· guided start to finish</span></figcaption>
+      </figure>
+      <figure style="margin:0;background:#2A2D30;border:1px solid var(--line-d);border-radius:2px;padding:20px">
+        <div class="stars" aria-hidden="true">★★★★★</div>
+        <blockquote style="margin:8px 0">Gene bought a 10×16 custom shed at the 98 North location. Smooth transaction, and the team stayed late to work around his work schedule.</blockquote>
+        <figcaption style="font-weight:700">Gene Pukah <span style="color:#8E9089;font-weight:600">· 10×16 custom shed, North Lakeland</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATIONS -->
+<section class="sec" id="locations">
+  <div class="wrap">
+    <h2>Six locations in Central Florida</h2>
+    <p class="sec-sub">Every lot is open Monday to Saturday, 10am to 5pm. Tap a number to call, or book a visit and we'll have your design ready when you arrive.</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px" id="locGrid"></div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec sec-alt" id="faq">
+  <div class="wrap">
+    <h2>Questions, answered straight</h2>
+    <div style="max-width:820px">
+      <details class="faq"><summary>How much does a shed cost?</summary><p>It depends on model and size, a small Bungalow Storage starts far below a 14×40 Cabana. That's exactly why the price is live in the quoter above: pick a model and size and you see the reference price and the monthly payment instantly, itemized, with slab and permit as separate lines.</p></details>
+      <details class="faq"><summary>What sizes are available?</summary><p>Sheds run from 6×8 up to 14×40 depending on the model, widths of 6, 8, 10, 12 and 14 ft, lengths up to 40 ft. Steel garages go from 12 ft wide up to 50 ft wide and 100 ft long, and custom steel structures run from 12×16×6 to 60×100×20.</p></details>
+      <details class="faq"><summary>Do I need a permit?</summary><p>Most Florida counties require one for sheds over a certain size, and setback rules vary by lot. In the quoter you can choose “handle my permit” or “not sure, advise me,” and permit handling shows as its own price line. Premium turn-key packages include permits.</p></details>
+      <details class="faq"><summary>What wind rating do I get?</summary><p>The shed line is rated to 170 MPH. The Cabana and Country Inn offer a 200 MPH Exposure D option for coastal and open-terrain lots. On steel buildings, vertical panels are rated 170 MPH and horizontal panels 150 MPH.</p></details>
+      <details class="faq"><summary>How long does delivery take?</summary><p>Timing depends on the model, the build queue and your permit. When you reserve, your order opens in your customer panel with the timeline, deposit received, order confirmed, permit filed, permit approved, delivery scheduled, delivered, so you're never guessing.</p></details>
+      <details class="faq"><summary>What does the $500 deposit cover?</summary><p>It reserves your exact build, model, size, colors and the floor plan you approved, and locks your quoted price for 7 days while a specialist confirms door and window placement with you before anything is built.</p></details>
+      <details class="faq"><summary>How does rent-to-own work?</summary><p>$0 down on sheds, no credit check, and terms of 36, 48 or 60 months through RTO National. You see the monthly payment next to the price while you design, and you can apply from the Financing section above, there are two RTO National programs at Shed4Less: Rent To Own and Backyard Financing.</p></details>
+    </div>
+    <style>.faq{background:#E7E4DD;border:1px solid var(--line);border-radius:2px;padding:16px 18px;margin-bottom:10px}.faq summary{font-family:Barlow Condensed;font-weight:600;text-transform:uppercase;color:var(--pine);font-size:18px;cursor:pointer;min-height:32px}.faq p{margin:8px 0 2px}</style>
+  </div>
+</section>
+
+<!-- PRESENTATION -->
+<section class="sec sec-pine" id="benchmark">
+  <div class="wrap">
+    <h2>How this site beats what competitors run</h2>
+    <p class="sec-sub">We studied every serious online shed quoter in the U.S. before building this page. Each piece here exists because a pro proved it works.</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px">
+      <div style="background:#2A2D30;border:1px solid var(--line-d);border-radius:2px;padding:18px"><h3 style="font-size:20px;margin:0 0 4px">Keen's Buildings</h3><p style="margin:0;color:#E7E4DD">Copied: the <strong>instant price</strong> while you design, and the <strong>confirmation call</strong>, a specialist verifies placement before building. That call is built into our Step 7.</p></div>
+      <div style="background:#2A2D30;border:1px solid var(--line-d);border-radius:2px;padding:18px"><h3 style="font-size:20px;margin:0 0 4px">Tuff Shed</h3><p style="margin:0;color:#E7E4DD">Copied: the <strong>itemized price formula</strong>, base, options, delivery, slab and permit as separate lines, and the <strong>saved design</strong> you can return to.</p></div>
+      <div style="background:#2A2D30;border:1px solid var(--line-d);border-radius:2px;padding:18px"><h3 style="font-size:20px;margin:0 0 4px">Old Hickory</h3><p style="margin:0;color:#E7E4DD">Copied: <strong>2D plan verification</strong>, check every door and window on a flat drawing, and <strong>per-unit inventory payments</strong>, price and monthly side by side.</p></div>
+      <div style="background:#2A2D30;border:1px solid var(--line-d);border-radius:2px;padding:18px"><h3 style="font-size:20px;margin:0 0 4px">Leonard</h3><p style="margin:0;color:#E7E4DD">Copied: the <strong>financing comparison</strong>, terms side by side in plain language, on the dealer's own site instead of a handoff.</p></div>
+      <div style="background:#2A2D30;border:1px solid var(--line-d);border-radius:2px;padding:18px"><h3 style="font-size:20px;margin:0 0 4px">IdeaRoom</h3><p style="margin:0;color:#E7E4DD">Copied: the <strong>fine-adjust arrows</strong> on the floor plan, drag with a finger, then nudge inch by inch. The detail that makes placement work on a phone.</p></div>
+      <div style="background:var(--bone);color:var(--asphalt);border-radius:2px;padding:18px"><h3 style="font-size:20px;margin:0 0 4px">Superior Sheds, the supplier</h3><p style="margin:0">Shed4Less's own manufacturer has <strong>none of this</strong>: no quoter, no prices, no plan, only a form and a phone number. This page is the selling tool the supplier doesn't give its dealers.</p></div>
+    </div>
+    <h3 style="font-size:24px;margin:32px 0 12px">The 5-minute demo</h3>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px">
+      <div style="border:1.5px solid var(--line-d);border-radius:2px;padding:16px"><div style="color:#8E9089;font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.05em">Minute 0-1</div><strong>The ad at 9 PM</strong><p style="margin:4px 0 0;color:#E7E4DD;font-size:14.5px">“This is what your customer sees tonight, with the lot closed, the model from the ad, with a price and a payment.”</p></div>
+      <div style="border:1.5px solid var(--line-d);border-radius:2px;padding:16px"><div style="color:#8E9089;font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.05em">Minute 1-2</div><strong>Price moving</strong><p style="margin:4px 0 0;color:#E7E4DD;font-size:14.5px">Pick the Classic Bungalow 12×24. The price moves with every tap. “No waiting for a call-back to know the cost.”</p></div>
+      <div style="border:1.5px solid var(--line-d);border-radius:2px;padding:16px"><div style="color:#8E9089;font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.05em">Minute 2-3</div><strong>The plan + the yard</strong><p style="margin:4px 0 0;color:#E7E4DD;font-size:14.5px">Place the doors on the plan, then show the shed rendered on the sample yard photo. “Your paper worksheet, filled out by the customer, checked by the system.”</p></div>
+      <div style="border:1.5px solid var(--line-d);border-radius:2px;padding:16px"><div style="color:#8E9089;font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.05em">Minute 3-4</div><strong>The deposit</strong><p style="margin:4px 0 0;color:#E7E4DD;font-size:14.5px">Show the $500 deposit and the saved quote. “This is where a question becomes money, with a named salesperson attached.”</p></div>
+      <div style="border:1.5px solid var(--line-d);border-radius:2px;padding:16px"><div style="color:#8E9089;font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.05em">Minute 4-5</div><strong>Hand him the phone</strong><p style="margin:4px 0 0;color:#E7E4DD;font-size:14.5px">Let Larry build one himself, no help. If he finishes without a single question, the demo is already won.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- FOOTER -->
+<footer style="background:var(--pine);color:#8E9089;padding:44px 0 110px;border-top:2px solid #8E9089">
+  <div class="wrap">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:24px">
+      <div>
+        <div class="logo" style="margin-bottom:8px">Shed<b>4</b>Less</div>
+        <p style="margin:0;font-size:14.5px">Sheds, steel buildings and premium metal buildings across Central Florida. 20+ years, 1,000+ happy customers.</p>
+      </div>
+      <div>
+        <p class="field-label" style="color:#8E9089">Explore</p>
+        <p style="margin:0;line-height:2"><a href="#quoter" style="color:#E7E4DD">Build my shed</a><br><a href="#sheds" style="color:#E7E4DD">Shed models</a><br><a href="#steel" style="color:#E7E4DD">Steel buildings</a><br><a href="#premium" style="color:#E7E4DD">Premium buildings</a><br><a href="#financing" style="color:#E7E4DD">Financing</a><br><a href="#faq" style="color:#E7E4DD">FAQ</a></p>
+      </div>
+      <div>
+        <p class="field-label" style="color:#8E9089">Locations · Mon-Sat 10am-5pm</p>
+        <p style="margin:0;line-height:2;font-size:14.5px">Auburndale · <a href="tel:+18632816904" style="color:#E7E4DD">(863) 281-6904</a><br>South Lakeland · <a href="tel:+18634002864" style="color:#E7E4DD">(863) 400-2864</a><br>Bartow · <a href="tel:+18632502958" style="color:#E7E4DD">(863) 250-2958</a><br>Plant City · <a href="tel:+18138561676" style="color:#E7E4DD">(813) 856-1676</a><br>North Lakeland · <a href="tel:+18634000933" style="color:#E7E4DD">(863) 400-0933</a><br>Hernando · <a href="tel:+13528299368" style="color:#E7E4DD">(352) 829-9368</a></p>
+      </div>
+      <div>
+        <p class="field-label" style="color:#8E9089">Financing</p>
+        <p style="margin:0;line-height:2;font-size:14.5px"><a href="https://www.rtonational.com/apply/d56f0b94-d9eb-4f85-a1a0-5cc041d197c0" target="_blank" rel="noopener" style="color:#E7E4DD">Rent To Own, apply</a><br><a href="https://www.rtonational.com/apply/45189cf4-27a2-4091-b697-8f6cfdf4c12c" target="_blank" rel="noopener" style="color:#E7E4DD">Backyard Financing, apply</a><br>Both programs by RTO National.<br>$0 down on sheds · no credit check.</p>
+      </div>
+    </div>
+    <p style="font-size:13px;color:#8E9089;margin:28px 0 0;border-top:1px solid var(--line-d);padding-top:16px">Quoter prices on this page are reference/demo prices, the final price grid is set by Shed4Less. Premium package prices ($25,000 / $50,000 / $250,000) are the published package prices. Rent-to-own estimates are provided through RTO National; final terms come from RTO National.</p>
+  </div>
+</footer>
+
+<!-- MOBILE STICKY PRICE BAR -->
+<div id="mobileBar">
+  <div><small>Reference price · demo</small><strong id="mbPrice">$0</strong></div>
+  <div><small>Rent-to-own</small><strong id="mbRto" style="color:var(--orange)">$0/mo</strong></div>
+  <a class="btn btn-org" href="#q-close" style="min-height:44px">Reserve</a>
+</div>
+<style>
+#mobileBar{position:fixed;left:0;right:0;width:100%;max-width:100vw;box-sizing:border-box;bottom:0;z-index:90;background:var(--graphite);color:var(--bone);display:none;align-items:center;gap:8px;padding:10px 10px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line);border-radius:0}
+#mobileBar>div{flex:1 1 0;min-width:0;overflow:hidden}
+#mobileBar small{display:block;font-size:9.5px;text-transform:uppercase;letter-spacing:.03em;color:#8E9089;line-height:1.1;white-space:nowrap;overflow:hidden}
+#mobileBar strong{font-size:16.5px;line-height:1.15;white-space:nowrap;font-weight:600;font-variant-numeric:tabular-nums}
+#mobileBar a{margin-left:4px;flex:0 0 auto;padding:9px 12px;font-size:15px;white-space:nowrap}
+@media(max-width:760px){
+  /* Hidden while the hero video step bar can still reach the bottom strip:
+     the fixed bar slides in only once those buttons are fully clear of it,
+     so the two never overlap at any scroll position. */
+  #mobileBar{display:flex;transform:translateY(110%);visibility:hidden;transition:transform .3s ease,visibility 0s linear .3s}
+  #mobileBar.bar-on{transform:translateY(0);visibility:visible;transition:transform .3s ease,visibility 0s}
+}
+@media(max-width:760px) and (prefers-reduced-motion:reduce){#mobileBar{transition:none}}
+.spin{width:34px;height:34px;border-radius:2px;border:3px solid var(--line);border-top-color:var(--concrete);margin:0 auto;animation:sp 0.9s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+#renderShadow{position:absolute;height:26px;background:radial-gradient(ellipse at center,rgba(27,29,31,.38),rgba(27,29,31,0) 68%);border-radius:50%;pointer-events:none}
+#shedWrap{position:absolute;z-index:2;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+#shedWrap:active{cursor:grabbing}
+#shedWrap:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+#shedFlip{position:relative}
+#shedFlip.flipped{transform:scaleX(-1)}
+#renderShedImg{display:block;width:100%;height:auto;pointer-events:none}
+#shedTint{position:absolute;inset:0;pointer-events:none;mix-blend-mode:overlay;opacity:.34}
+@media(max-width:760px){#renderYardImg{height:260px !important}}
+#renderPanel{border-radius:6px !important}
+.opt-card{display:flex;gap:12px;border:1px solid var(--concrete);border-radius:2px;padding:14px;background:var(--bone);cursor:pointer;align-items:flex-start}
+.opt-card input{width:22px;height:22px;accent-color:var(--brass);flex:none;margin-top:2px}
+.opt-card.sel{border:2px solid var(--brass)}
+.opt-card b{font-size:16px;display:block;color:var(--graphite);font-weight:600}
+.opt-card p{margin:2px 0 0;font-size:13.5px;color:var(--asphalt2)}
+.opt-card .op{font-weight:600;color:var(--graphite);white-space:nowrap;text-align:right}
+.opt-card .op small{display:block;color:var(--asphalt2);font-weight:500}
+.swatch{width:72px;text-align:center;cursor:pointer;background:none;border:0;color:var(--asphalt2);font-size:11.5px;font-weight:500;padding:4px}
+.swatch .dot{width:42px;height:42px;border-radius:2px;border:2px solid var(--concrete);margin:0 auto 4px}
+.swatch.sel .dot{border-color:var(--brass)}
+.swatch.sel{color:var(--graphite)}
+.term-btn{flex:1;background:var(--steel);color:var(--bone);border:1px solid var(--line);border-radius:2px;padding:10px 4px;font-weight:600;cursor:pointer;font-size:15px;min-height:48px}
+.term-btn.sel{background:var(--brass);color:var(--graphite);border-color:var(--brass)}
+.line-row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--concrete);font-size:15px}
+.line-row span{color:var(--asphalt2)}
+.line-row b{white-space:nowrap;color:var(--graphite);font-weight:600}
+.pulse{animation:pl .2s var(--ease)}
+@keyframes pl{0%{color:var(--brass)}100%{}}
+@media(max-width:760px){
+  #yardGrid,#priceGrid{grid-template-columns:1fr !important}
+  .cat-row{grid-template-columns:1fr !important}
+  .cat-row img{order:0 !important}
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important}
+}
+</style>
+
+<script>
+/* ================= DATA (demo reference prices, editable) ================= */
+var RTO_LINK='https://www.rtonational.com/apply/d56f0b94-d9eb-4f85-a1a0-5cc041d197c0';
+var MODELS=[
+ {id:'bungalow',name:'Classic Bungalow',img:'a/72c82db2c5.webp',cut:'a/c422168e65.png',roof:'gable',desc:'Gable metal roof, aluminum lap siding with baked enamel finish. Shown in its wood-grain finish with a white glass door and two windows with shutters. The volume model, the one on every lot.',range:'6×8 to 14×40',widths:[6,8,10,12,14],maxLen:40,minLen:8,base:1200,perSqft:24,wind:'170 MPH',wallNote:'76 in walls (6-10 ft wide) · 84 in (12-14 ft)'},
+ {id:'floridian',name:'Floridian',img:'a/d8c3390eea.webp',cut:'a/7ac456c507.png',roof:'gable',desc:'Gable roof with baked enamel finish and Florida-climate materials, on the wide Bungalow size range. Shown exactly as listed at Shed4Less: a burgundy unit with a roll-up door on the front.',range:'6×8 to 14×40',widths:[6,8,10,12,14],maxLen:40,minLen:8,base:1300,perSqft:26,wind:'170 MPH',wallNote:'76-84 in walls by width'},
+ {id:'cabana',name:'Cabana',img:'a/3d0f19c5bc.webp',cut:'a/f1c30a87c1.png',roof:'hip',desc:'Low profile, 84 in walls under a low-pitch metal hip roof. Light gray lap siding, white double glass doors and wood-frame windows, exactly as it sits on the lot.',range:'8×8 to 14×40',widths:[8,10,12,14],maxLen:40,minLen:8,base:1500,perSqft:30,wind:'170 MPH · 200 MPH Exposure D option',wallNote:'84 in walls'},
+ {id:'country',name:'Country Inn',img:'a/96b4b4a550.webp',cut:'a/16f9751156.png',roof:'gable',desc:'Steeper roof with an overhang, shown with its red Perma Tile finish and a wood porch at the front. Made to match the house and pass deed-restricted neighborhoods.',range:'8×8 to 14×40',widths:[8,10,12,14],maxLen:40,minLen:8,base:1550,perSqft:31,wind:'170 MPH Exposure C · 200 MPH Exposure D option',wallNote:'84 in walls'},
+ {id:'rollup',name:'Bungalow Roll Up',img:'a/86b9af8f28.webp',cut:'a/b3f4f25216.png',roof:'gable',desc:'Bungalow base with a roll-up door from 6 to 9 ft, diamond plate over reinforced wood at the entry, and a side walk-in door on units over 12×20. Shown exactly as listed at Shed4Less: a green metal building with two roll-up doors.',range:'6×8 to 14×40',widths:[6,8,10,12,14],maxLen:40,minLen:8,base:1400,perSqft:27,wind:'170 MPH',wallNote:'76 in walls (6-10 ft wide) · 84 in (12-14 ft)'},
+ {id:'storage',name:'Bungalow Storage',img:'a/1a90436b36.webp',cut:'a/ac2e18c4c6.png',roof:'gable',desc:'The simple Bungalow storage version, a plain cream shed with one wide door and standard 48 to 60 in doors. Nothing you don\u2019t need.',range:'6×8 to 14×40',widths:[6,8,10,12,14],maxLen:40,minLen:8,base:1000,perSqft:21,wind:'170 MPH',wallNote:'76-84 in walls by width'}
+];
+var LENGTHS=[8,10,12,14,16,20,24,28,30,32,34,36,40];
+var OPENING_TYPES=[
+ {id:'door48',label:'Standard door 48"',sub:'Double door · the included size',price:385,size:4,kind:'door'},
+ {id:'door60',label:'Standard door 60"',sub:'Wider entry for mowers & ATVs',price:425,size:5,kind:'door'},
+ {id:'walkin',label:'Walk-in door 36"',sub:'Single pedestrian door, locks like a house door',price:495,size:3,kind:'door',swing:true},
+ {id:'roll6',label:'Roll-up door 6 ft',sub:'For equipment & workshop use',price:895,size:6,kind:'roll'},
+ {id:'roll8',label:'Roll-up door 8 ft',sub:'Fits most vehicles & boats',price:1095,size:8,kind:'roll'},
+ {id:'roll9',label:'Roll-up door 9 ft',sub:'The widest roll-up offered',price:1245,size:9,kind:'roll'},
+ {id:'win2436',label:'Window 24" × 36"',sub:'Aluminum single-hung, with screen',price:245,size:2,kind:'win',sill:true},
+ {id:'win3036',label:'Window 30" × 36"',sub:'More light, same wall',price:285,size:2.5,kind:'win',sill:true}
+];
+var OPTIONS=[
+ {id:'extrawin',name:'Extra window',desc:'One more 24" × 36" window beyond the included one, placed on your plan in Step 3.',price:245,flat:true},
+ {id:'rollupup',name:'Roll-up door upgrade',desc:'Step up to the next roll-up size with diamond plate threshold.',price:350,flat:true},
+ {id:'ramp',name:'Ramp',desc:'Heavy-duty ramp matched to your door, no dragging equipment up a ledge.',price:295,flat:true},
+ {id:'elec',name:'Electrical package',desc:'Panel, outlets, lights and switch, roughed in and ready for final hookup.',price:895,flat:true},
+ {id:'porch',name:'Porch',desc:'Covered porch, the signature option on Cabana & Country Inn.',price:1450,flat:true,models:['cabana','country']},
+ {id:'floor125',name:'Reinforced floor, 125 psf',desc:'Upgrades the standard 75 psf floor for vehicles, safes and heavy equipment.',price:4.5,flat:false},
+ {id:'eave',name:'Floridian eave',desc:'The extended Floridian eave on the Bungalow body.',price:350,flat:true,models:['bungalow']},
+ {id:'vent',name:'Ventilation',desc:'Gable vents to cut heat and moisture in Florida summers.',price:185,flat:true}
+];
+var COLORS={
+ siding:[['Clay','#B08968'],['White','#E8E6DF'],['Almond','#D9C9A8'],['Gray','#9AA0A2'],['Sage','#8A9A7B'],['Barn Red','#8E3B2F'],['Charcoal','#3C4143']],
+ roof:[['Charcoal','#33373A'],['Galvalume','#B9BCBA'],['Brown','#5D4632'],['Green','#39543F'],['Black','#1D1F20']],
+ trim:[['White','#F2F0EA'],['Almond','#D9C9A8'],['Charcoal','#3C4143'],['Black','#1D1F20']],
+ door:[['White','#F2F0EA'],['Clay','#B08968'],['Charcoal','#3C4143'],['Barn Red','#8E3B2F'],['Black','#1D1F20']]
+};
+var LOCATIONS=[
+ {name:'Auburndale',addr:'1052 Hwy 92 W, Auburndale, FL 33823',phone:'(863) 281-6904',tel:'+18632816904'},
+ {name:'South Lakeland',addr:'6765 S Florida Ave, Lakeland, FL 33813',phone:'(863) 400-2864',tel:'+18634002864'},
+ {name:'Bartow',addr:'3147 Bartow Road, Lakeland, FL 33803',phone:'(863) 250-2958',tel:'+18632502958'},
+ {name:'Plant City',addr:'4628 SR 60, Plant City, FL 33567',phone:'(813) 856-1676',tel:'+18138561676'},
+ {name:'North Lakeland',addr:'7420 US Hwy 98 N, Lakeland, FL 33809',phone:'(863) 400-0933',tel:'+18634000933'},
+ {name:'Hernando',addr:'2522 N Florida Ave, Hernando, FL 34442',phone:'(352) 829-9368',tel:'+13528299368'}
+];
+var RTO_DIV={36:21.6,48:24,60:27};
+
+/* ================= STATE ================= */
+var S={model:'bungalow',width:12,length:24,wall:'front',type:'door48',dist:2,
+ openings:[],opts:{},colors:{siding:'#B08968',sidingName:'Clay',roof:'#33373A',roofName:'Charcoal',trim:'#F2F0EA',trimName:'White',door:'#F2F0EA',doorName:'White'},
+ term:36,down:0,slab:'no',permit:'yes',level:'level',quoteNo:null,verified:false,yardSrc:null,demoCode:null};
+var includedUsed={door:false,win:false};
+S.openings.push({type:'door48',wall:'front',dist:3.5,free:true});
+S.openings.push({type:'win2436',wall:'left',dist:8,free:true,sill:36});
+includedUsed.door=true;includedUsed.win=true;
+
+function model(){return MODELS.filter(function(m){return m.id===S.model})[0];}
+function typeById(id){return OPENING_TYPES.filter(function(t){return t.id===id})[0];}
+function fmt(n){return '$'+Math.round(n).toLocaleString('en-US');}
+function fmtDist(ft){var f=Math.floor(ft+1e-9);var inch=Math.round((ft-f)*12);if(inch===12){f++;inch=0;}return f+' ft '+inch+' in';}
+function wallLen(wall){return (wall==='front'||wall==='back')?S.width:S.length;}
+function wallName(wall){return {front:'FRONT',back:'BACK',left:'LEFT SIDE',right:'RIGHT SIDE'}[wall];}
+function startPrice(m){return m.base+m.perSqft*(m.widths[0]*8);}
+function pulse(el){if(!el)return;el.classList.remove('pulse');void el.offsetWidth;el.classList.add('pulse');}
+
+/* ================= MODELS (quoter + catalog) ================= */
+function selectModel(id,scroll){
+  S.model=id;var m=model();
+  if(m.widths.indexOf(S.width)<0)S.width=m.widths[Math.min(2,m.widths.length-1)];
+  if(S.length<m.minLen)S.length=16; if(S.length>m.maxLen)S.length=m.maxLen;
+  renderModels();renderSizes();renderOptions();clampDist();renderAll(false);
+  if(scroll)document.getElementById('quoter').scrollIntoView({behavior:'smooth'});
+}
+function renderModels(){
+  var m=MODELS[0];
+  var f=document.getElementById('modelFeatured');
+  f.innerHTML='<button class="model-feature'+(S.model==='bungalow'?' sel':'')+'" id="featCard" aria-pressed="'+(S.model==='bungalow')+'"><img src="'+m.img+'" alt="The real '+m.name+' from the Shed4Less catalog, wood-grain finish, white glass door and windows with shutters"><div class="mf-b"><span class="tagchip">Best seller · featured</span><h3>'+m.name+'</h3><p style="margin:0 0 6px">'+m.desc+'</p><p style="margin:0" class="note-sm">'+m.range+' · '+m.wallNote+' · <span style="color:var(--storm);font-weight:700">'+m.wind+'</span></p><div class="mfrom" style="font-size:19px">from '+fmt(startPrice(m))+'<small>or '+fmt(startPrice(m)/RTO_DIV[36])+'/mo rent-to-own · $0 down</small></div></div></button>';
+  document.getElementById('featCard').onclick=function(){if(S.model!=='bungalow'){selectModel('bungalow',false);}document.getElementById('q-size').scrollIntoView({behavior:'smooth'});};
+  var g=document.getElementById('modelList');g.innerHTML='';
+  MODELS.filter(function(x){return x.id!=='bungalow'}).forEach(function(x){
+    var b=document.createElement('button');b.className='model-mini'+(S.model===x.id?' sel':'');
+    b.innerHTML='<img src="'+x.img+'" alt="'+x.name+' shed"><div class="mm-b"><h3>'+x.name+'</h3><p>'+x.desc+'</p><p class="note-sm" style="margin-top:4px">'+x.range+'</p><div class="mfrom">from '+fmt(startPrice(x))+'<small>or '+fmt(startPrice(x)/RTO_DIV[36])+'/mo</small></div></div>';
+    b.onclick=function(){selectModel(x.id,false);};
+    g.appendChild(b);
+  });
+  renderCatalog();
+}
+function renderCatalog(){
+  var c=document.getElementById('catalogList');if(!c)return;c.innerHTML='';
+  MODELS.forEach(function(m,i){
+    var row=document.createElement('div');
+    row.style.cssText='display:grid;grid-template-columns:'+(i%2? '1fr 1.2fr':'1.2fr 1fr')+';gap:0;background:#E7E4DD;border:1px solid var(--line);border-radius:2px;overflow:hidden;box-shadow:var(--shadow);margin-bottom:16px';
+    row.className='cat-row';
+    var img='<img src="'+m.img+'" alt="The real '+m.name+' from the Shed4Less catalog" style="width:100%;height:100%;min-height:210px;object-fit:cover;'+(i%2?'order:2':'')+'">';
+    var body='<div style="padding:22px;'+(i%2?'order:1':'')+'"><h3 style="font-size:25px;margin:0 0 4px">'+m.name+'</h3><p style="margin:0 0 8px">'+m.desc+'</p><p class="note-sm" style="margin:0 0 4px">Sizes '+m.range+' · '+m.wallNote+'</p><p style="margin:0 0 10px"><span class="windchip">'+m.wind+'</span></p><div class="mfrom" style="font-size:18px">from '+fmt(startPrice(m))+' <small style="display:inline">· or '+fmt(startPrice(m)/RTO_DIV[36])+'/mo rent-to-own</small></div><button class="btn btn-org" style="margin-top:12px" data-price-model="'+m.id+'">Price this model</button></div>';
+    row.innerHTML=img+body;c.appendChild(row);
+  });
+  c.querySelectorAll('[data-price-model]').forEach(function(b){b.addEventListener('click',function(){selectModel(b.getAttribute('data-price-model'),true);});});
+}
+
+/* ================= SIZES ================= */
+function renderSizes(){
+  var m=model();
+  var wc=document.getElementById('widthChips');wc.innerHTML='';
+  m.widths.forEach(function(w){var b=document.createElement('button');b.className='chip'+(S.width===w?' sel':'');b.textContent=w+' ft';b.onclick=function(){S.width=w;clampDist();renderSizes();renderAll(false);};wc.appendChild(b);});
+  var lc=document.getElementById('lengthChips');lc.innerHTML='';
+  LENGTHS.filter(function(l){return l>=m.minLen&&l<=m.maxLen}).forEach(function(l){var b=document.createElement('button');b.className='chip'+(S.length===l?' sel':'');b.textContent=l+' ft';b.onclick=function(){S.length=l;clampDist();renderSizes();renderAll(false);};lc.appendChild(b);});
+  document.getElementById('stSqft').textContent=(S.width*S.length)+' sq ft';
+  document.getElementById('stHeight').textContent=(S.model==='cabana'||S.model==='country')?'84 in':(S.width>=12?'84 in':'76 in');
+  document.getElementById('stWind').textContent=m.wind.split('·')[0].trim();
+  ['front','back'].forEach(function(w){document.getElementById('wt-'+w).textContent=S.width+' ft wall';});
+  ['left','right'].forEach(function(w){document.getElementById('wt-'+w).textContent=S.length+' ft wall';});
+  var scale=Math.min(280/S.length,11);
+  var sl=Math.max(70,S.length*scale),sw=Math.max(44,S.width*scale);
+  document.getElementById('sizeVisual').innerHTML=
+   '<svg width="'+(sl+8)+'" height="'+(sw+24)+'" viewBox="0 0 '+(sl+8)+' '+(sw+24)+'" role="img" aria-label="Your shed size, top view"><rect x="4" y="4" width="'+sl+'" height="'+sw+'" rx="2" fill="#2A2D30"/><text x="'+(sl/2+4)+'" y="'+(sw/2+8)+'" text-anchor="middle" fill="#E7E4DD" font-weight="700" font-size="13">'+S.width+' × '+S.length+'</text><text x="4" y="'+(sw+20)+'" font-size="11" fill="#8E9089">your shed, top view</text></svg>'
+  +'<svg width="150" height="62" viewBox="0 0 150 62" aria-hidden="true"><rect x="8" y="22" width="86" height="18" rx="2" fill="#8E9089"/><rect x="58" y="10" width="42" height="16" rx="2" fill="#8E9089"/><rect x="104" y="28" width="34" height="12" rx="2" fill="#8E9089"/><circle cx="34" cy="44" r="9" fill="#3A3D40"/><circle cx="112" cy="44" r="9" fill="#3A3D40"/><text x="8" y="60" font-size="10" fill="#8E9089">full-size pickup ≈ 19 ft</text></svg>';
+  document.getElementById('yardBuildLabel').textContent=m.name+' '+S.width+' × '+S.length;
+  var rc=document.getElementById('renderCaption');if(rc)rc.textContent=m.name+' '+S.width+' × '+S.length+', your build';
+  syncRenderIfShown();
+}
+
+/* ================= OPENINGS ================= */
+function renderTypes(){
+  var list=document.getElementById('typeList');list.innerHTML='';
+  OPENING_TYPES.forEach(function(t){
+    var b=document.createElement('button');b.className='type-btn'+(S.type===t.id?' sel':'');
+    b.innerHTML='<span><b>'+t.label+'</b><small>'+t.sub+'</small></span><span class="pr">+'+fmt(t.price)+'</span>';
+    b.onclick=function(){S.type=t.id;clampDist();renderTypes();syncDist();};
+    list.appendChild(b);
+  });
+  renderTypeExtra();
+}
+function renderTypeExtra(){
+  var t=typeById(S.type);var box=document.getElementById('typeExtra');var h='';
+  if(t.sill)h='<label class="field-label" for="sillSel">Window sill height</label><select class="inp" id="sillSel" style="margin-bottom:14px"><option value="24">24 in from floor</option><option value="36" selected>36 in from floor</option><option value="48">48 in from floor</option></select>';
+  if(t.swing)h='<label class="field-label" for="swingSel">Door swing</label><select class="inp" id="swingSel" style="margin-bottom:14px"><option value="left">Swings left (hinge left)</option><option value="right">Swings right (hinge right)</option><option value="out">Swings out</option></select>';
+  box.innerHTML=h;
+}
+function clampDist(){
+  var t=typeById(S.type);var max=Math.max(0.25,wallLen(S.wall)-t.size-0.25);
+  var r=document.getElementById('distRange');r.max=max;if(S.dist>max)S.dist=max;r.value=S.dist;
+}
+function syncDist(){
+  var f=Math.floor(S.dist+1e-9),inch=Math.round((S.dist-f)*12);if(inch===12){f++;inch=0;}
+  document.getElementById('distFt').value=f;document.getElementById('distIn').value=inch;
+  document.getElementById('distRange').value=S.dist;
+  document.getElementById('distWall').textContent=wallName(S.wall);
+}
+function setDist(v){S.dist=Math.max(0.25,v);clampDist();syncDist();}
+document.getElementById('distRange').addEventListener('input',function(e){S.dist=parseFloat(e.target.value);syncDist();});
+document.getElementById('distFt').addEventListener('change',function(){var inch=parseInt(document.getElementById('distIn').value)||0;setDist((parseInt(this.value)||0)+inch/12);});
+document.getElementById('distIn').addEventListener('change',function(){var ft=parseInt(document.getElementById('distFt').value)||0;setDist(ft+(parseInt(this.value)||0)/12);});
+document.getElementById('adjMinus').addEventListener('click',function(){setDist(S.dist-0.25);});
+document.getElementById('adjPlus').addEventListener('click',function(){setDist(S.dist+0.25);});
+document.getElementById('wallTabs').addEventListener('click',function(e){
+  var b=e.target.closest('.wall-tab');if(!b)return;S.wall=b.dataset.wall;
+  document.querySelectorAll('.wall-tab').forEach(function(x){x.classList.toggle('sel',x===b);});
+  clampDist();syncDist();
+});
+function planMsg(txt,ok){var el=document.getElementById('planMsg');el.textContent=txt;el.className='msg '+(ok?'ok':'err');if(!txt)el.className='msg';}
+function overlaps(wall,dist,size,ignoreIdx){
+  return S.openings.some(function(o,i){if(i===ignoreIdx||o.wall!==wall)return false;var os=typeById(o.type).size;return dist<o.dist+os-0.01&&o.dist<dist+size-0.01;});
+}
+function validatePlacement(wall,dist,t,ignoreIdx){
+  var len=wallLen(wall);
+  if(dist<0.24)return 'Too close to the corner, openings need at least 3 inches of wall from the corner.';
+  if(dist+t.size>len-0.24)return 'That doesn\u2019t fit, a '+t.size+' ft opening starting at '+fmtDist(dist)+' runs past the end of the '+wallName(wall).toLowerCase()+' wall ('+len+' ft). Move it closer to the corner.';
+  if(overlaps(wall,dist,t.size,ignoreIdx))return 'That spot is taken, it overlaps another opening on the '+wallName(wall).toLowerCase()+' wall. Pick a different distance.';
+  return null;
+}
+document.getElementById('addOpeningBtn').addEventListener('click',function(){
+  var t=typeById(S.type);var err=validatePlacement(S.wall,parseFloat(S.dist),t,-1);
+  if(err){planMsg(err,false);return;}
+  var o={type:S.type,wall:S.wall,dist:parseFloat(S.dist),free:false};
+  var sill=document.getElementById('sillSel');if(sill)o.sill=parseInt(sill.value);
+  var sw=document.getElementById('swingSel');if(sw)o.swing=sw.value;
+  var grp=t.kind==='win'?'win':'door';
+  if(!includedUsed[grp]){o.free=true;includedUsed[grp]=true;}
+  S.openings.push(o);
+  planMsg('Placed: '+t.label+' on the '+wallName(S.wall).toLowerCase()+' wall, '+fmtDist(o.dist)+' from the corner'+(o.free?', included free with your shed.':'.'),true);
+  renderAll(false);
+});
+function removeOpening(i){
+  var o=S.openings[i];
+  if(o.free){var g=typeById(o.type).kind==='win'?'win':'door';includedUsed[g]=false;
+    for(var j=0;j<S.openings.length;j++){if(j!==i&&!S.openings[j].free&&(typeById(S.openings[j].type).kind==='win')===(g==='win')){S.openings[j].free=true;includedUsed[g]=true;break;}}}
+  S.openings.splice(i,1);renderAll(false);
+}
+function openingDetails(o){
+  var t=typeById(o.type);var d=[];
+  if(t.kind==='win')d.push('sill '+(o.sill||36)+' in');
+  if(t.swing)d.push('swing '+(o.swing||'left'));
+  if(o.free)d.push('included');
+  return d.join(' · ')||'Not set';
+}
+
+/* ================= PLAN SVG (with drag) ================= */
+var dragState=null;
+function renderPlan(){
+  document.getElementById('planTitle').textContent=model().name+' · '+S.width+' × '+S.length;
+  var W=560,H=400,pad=64,iw=W-pad*2,ih=H-pad*2;
+  var unit=Math.min(iw/S.width,ih/S.length);
+  var rw=S.width*unit,rh=S.length*unit,x0=(W-rw)/2,y0=(H-rh)/2;
+  var s='<svg viewBox="0 0 '+W+' '+H+'" width="100%" id="planSvg" role="img" aria-label="Floor plan of your shed with doors and windows placed">';
+  s+='<rect x="'+x0+'" y="'+y0+'" width="'+rw+'" height="'+rh+'" fill="rgba(232,106,28,.05)" stroke="#1B1D1F" stroke-width="3"/>';
+  for(var gx=1;gx<S.width;gx++){var X=x0+gx*unit;s+='<line x1="'+X+'" y1="'+y0+'" x2="'+X+'" y2="'+(y0+rh)+'" stroke="#3A3D40" opacity="0.08"/>';}
+  for(var gy=1;gy<S.length;gy++){var Y=y0+gy*unit;s+='<line x1="'+x0+'" y1="'+Y+'" x2="'+(x0+rw)+'" y2="'+Y+'" stroke="#3A3D40" opacity="0.08"/>';}
+  s+='<text x="'+(W/2)+'" y="'+(y0+rh+30)+'" text-anchor="middle" font-weight="700" font-size="16" fill="#1B1D1F">FRONT, '+S.width+' ft · faces the street</text>';
+  s+='<text x="'+(W/2)+'" y="'+(y0-14)+'" text-anchor="middle" font-weight="700" font-size="14" fill="#3A3D40" opacity="0.7">BACK, '+S.width+' ft</text>';
+  s+='<text x="'+Math.max(14,x0-16)+'" y="'+(H/2)+'" text-anchor="middle" font-weight="700" font-size="14" fill="#3A3D40" opacity="0.7" transform="rotate(-90 '+Math.max(14,x0-16)+' '+(H/2)+')">LEFT, '+S.length+' ft</text>';
+  s+='<text x="'+Math.min(W-14,x0+rw+16)+'" y="'+(H/2)+'" text-anchor="middle" font-weight="700" font-size="14" fill="#3A3D40" opacity="0.7" transform="rotate(90 '+Math.min(W-14,x0+rw+16)+' '+(H/2)+')">RIGHT, '+S.length+' ft</text>';
+  s+='<text x="'+(W/2)+'" y="'+(H/2)+'" text-anchor="middle" font-size="13" fill="#3A3D40" opacity="0.45">'+S.width+' × '+S.length+' · '+(S.width*S.length)+' sq ft</text>';
+  S.openings.forEach(function(o,idx){
+    var t=typeById(o.type);var len=t.size*unit,off=o.dist*unit;
+    var color=t.kind==='win'?'#8E9089':(t.kind==='roll'?'#2A2D30':'#1B1D1F');
+    var x,y,w,h;
+    if(o.wall==='front'){x=x0+off;y=y0+rh-6;w=len;h=12;}
+    if(o.wall==='back'){x=x0+off;y=y0-6;w=len;h=12;}
+    if(o.wall==='left'){x=x0-6;y=y0+off;w=12;h=len;}
+    if(o.wall==='right'){x=x0+rw-6;y=y0+off;w=12;h=len;}
+    s+='<g class="op-rect" data-idx="'+idx+'"><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="2" fill="'+color+'" stroke="#E7E4DD" stroke-width="1.5"/><rect x="'+(x-8)+'" y="'+(y-8)+'" width="'+(w+16)+'" height="'+(h+16)+'" fill="transparent"/></g>';
+    var lx=(o.wall==='left')?x-10:(o.wall==='right')?x+w+10:x+w/2;
+    var ly=(o.wall==='front')?y+h+17:(o.wall==='back')?y-9:y+h/2+4;
+    var anchor=(o.wall==='left')?'end':(o.wall==='right')?'start':'middle';
+    s+='<text x="'+lx+'" y="'+ly+'" text-anchor="'+anchor+'" font-size="12.5" font-weight="700" fill="'+color+'">'+(idx+1)+'</text>';
+  });
+  s+='</svg>';
+  var wrap=document.getElementById('planSvgWrap');wrap.innerHTML=s;
+  wrap._geom={x0:x0,y0:y0,rw:rw,rh:rh,unit:unit,W:W,H:H};
+  attachDrag(wrap);
+  var tb=document.getElementById('openingsBody');tb.innerHTML='';
+  S.openings.forEach(function(o,i){
+    var t=typeById(o.type);var tr=document.createElement('tr');
+    tr.innerHTML='<td><b>'+(i+1)+'</b></td><td><b>'+t.label+'</b>'+(o.free?'<br><span style="color:var(--grass);font-weight:700;font-size:12.5px">INCLUDED</span>':'')+'</td><td>'+wallName(o.wall)+'</td><td>'+fmtDist(o.dist)+'</td><td>'+openingDetails(o)+'</td><td><b>'+(o.free?'$0':fmt(t.price))+'</b></td>';
+    var td=document.createElement('td');var rb=document.createElement('button');rb.className='rm-btn';rb.textContent='Remove';rb.setAttribute('aria-label','Remove opening '+(i+1));
+    rb.onclick=function(){removeOpening(i);};td.appendChild(rb);tr.appendChild(td);tb.appendChild(tr);
+  });
+  document.getElementById('openingsEmpty').textContent=S.openings.length?'Distances are measured from the left corner of each wall, looking at the shed from the FRONT. Drag any opening on the plan to move it, overlaps and corners are blocked automatically.':'No openings yet, every shed needs at least a door. Add one on the left.';
+}
+function attachDrag(wrap){
+  var svg=wrap.querySelector('#planSvg');if(!svg)return;
+  svg.querySelectorAll('.op-rect').forEach(function(g){
+    g.addEventListener('pointerdown',function(e){
+      e.preventDefault();
+      var idx=parseInt(g.getAttribute('data-idx'));var o=S.openings[idx];if(!o)return;
+      dragState={idx:idx,startDist:o.dist,geom:wrap._geom,svg:svg};
+      svg.setPointerCapture(e.pointerId);
+    });
+  });
+  svg.addEventListener('pointermove',function(e){
+    if(!dragState)return;
+    var o=S.openings[dragState.idx];var t=typeById(o.type);var gm=dragState.geom;
+    var pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;var p=pt.matrixTransform(svg.getScreenCTM().inverse());
+    var nd;
+    if(o.wall==='front'||o.wall==='back')nd=(p.x-gm.x0)/gm.unit-t.size/2;
+    else nd=(p.y-gm.y0)/gm.unit-t.size/2;
+    nd=Math.round(nd*4)/4;
+    var err=validatePlacement(o.wall,nd,t,dragState.idx);
+    if(!err){o.dist=nd;renderPlan();renderPrice();}
+    else{planMsg(err,false);}
+  });
+  function endDrag(){if(dragState){planMsg('Moved: '+typeById(S.openings[dragState.idx].type).label+' on the '+wallName(S.openings[dragState.idx].wall).toLowerCase()+' wall, '+fmtDist(S.openings[dragState.idx].dist)+' from the corner.',true);dragState=null;}}
+  svg.addEventListener('pointerup',endDrag);
+  svg.addEventListener('pointercancel',function(){dragState=null;});
+}
+
+/* ================= ELEVATION ================= */
+function renderElev(){
+  var c=S.colors;
+  var front=S.openings.filter(function(o){return o.wall==='front'});
+  var doors=front.filter(function(o){return typeById(o.type).kind!=='win'});
+  var wins=front.filter(function(o){return typeById(o.type).kind==='win'});
+  var bodyW=300,bx=90,by=86,bh=118;
+  var roof=model().roof==='hip'
+    ?'<polygon points="'+(bx-16)+','+by+' '+(bx+bodyW+16)+','+by+' '+(bx+bodyW-38)+','+(by-44)+' '+(bx+38)+','+(by-44)+'" fill="'+c.roof+'"/>'
+    :'<polygon points="'+(bx-18)+','+(by+4)+' '+(bx+bodyW/2)+','+(by-52)+' '+(bx+bodyW+18)+','+(by+4)+' '+(bx+bodyW-4)+','+(by+4)+' '+(bx+bodyW/2)+','+(by-34)+' '+(bx+4)+','+(by+4)+'" fill="'+c.roof+'"/>';
+  var els='';
+  doors.forEach(function(o){
+    var t=typeById(o.type);var dw=t.size/S.width*bodyW,dx=bx+o.dist/S.width*bodyW;
+    if(t.kind==='roll'){els+='<rect x="'+dx+'" y="'+(by+18)+'" width="'+dw+'" height="'+(bh-18)+'" fill="#B9BCBA" stroke="'+c.trim+'" stroke-width="3"/><line x1="'+dx+'" y1="'+(by+42)+'" x2="'+(dx+dw)+'" y2="'+(by+42)+'" stroke="#8E9089"/><line x1="'+dx+'" y1="'+(by+66)+'" x2="'+(dx+dw)+'" y2="'+(by+66)+'" stroke="#8E9089"/><line x1="'+dx+'" y1="'+(by+90)+'" x2="'+(dx+dw)+'" y2="'+(by+90)+'" stroke="#8E9089"/>';}
+    else{var dh=t.id==='walkin'?bh-24:bh-12;els+='<rect x="'+dx+'" y="'+(by+bh-dh)+'" width="'+dw+'" height="'+dh+'" fill="'+c.door+'" stroke="#8E9089" stroke-width="1.5"/><line x1="'+(dx+dw/2)+'" y1="'+(by+bh-dh)+'" x2="'+(dx+dw/2)+'" y2="'+(by+bh)+'" stroke="#8E9089"/>';}
+  });
+  wins.forEach(function(o){
+    var t=typeById(o.type);var ww=t.size/S.width*bodyW,wx=bx+o.dist/S.width*bodyW;
+    els+='<rect x="'+wx+'" y="'+(by+26)+'" width="'+ww+'" height="34" fill="#B9BCBA" stroke="'+c.trim+'" stroke-width="3"/><line x1="'+(wx+ww/2)+'" y1="'+(by+26)+'" x2="'+(wx+ww/2)+'" y2="'+(by+60)+'" stroke="'+c.trim+'" stroke-width="2"/>';
+  });
+  if(!doors.length&&!wins.length)els='<text x="240" y="150" text-anchor="middle" font-size="13" fill="#8E9089">Place a door or window on the FRONT wall to see it here</text>';
+  document.getElementById('elevWrap').innerHTML='<svg viewBox="0 0 480 218" width="100%" role="img" aria-label="Front view preview of your shed"><rect x="'+bx+'" y="'+by+'" width="'+bodyW+'" height="'+bh+'" fill="'+c.siding+'"/><rect x="'+bx+'" y="'+by+'" width="'+bodyW+'" height="7" fill="'+c.trim+'"/>'+roof+els+'<rect x="30" y="'+(by+bh)+'" width="420" height="5" fill="#8E9089"/></svg>';
+}
+
+/* ================= OPTIONS & COLORS ================= */
+function optPrice(o){return o.flat?o.price:Math.round(o.price*S.width*S.length);}
+function renderOptions(){
+  var g=document.getElementById('optGrid');g.innerHTML='';
+  OPTIONS.forEach(function(o){
+    if(o.models&&o.models.indexOf(S.model)<0){delete S.opts[o.id];return;}
+    var p=optPrice(o);
+    var l=document.createElement('label');l.className='opt-card'+(S.opts[o.id]?' sel':'');
+    l.innerHTML='<input type="checkbox" '+(S.opts[o.id]?'checked':'')+'><span><b>'+o.name+'</b><p>'+o.desc+'</p></span><span class="op">+'+fmt(p)+'<small>+'+fmt(p/RTO_DIV[S.term])+'/mo</small></span>';
+    l.querySelector('input').addEventListener('change',function(e){S.opts[o.id]=e.target.checked;renderOptions();renderPrice();});
+    g.appendChild(l);
+  });
+}
+function renderSwatches(){
+  document.querySelectorAll('.swatches').forEach(function(box){
+    var key=box.getAttribute('data-sw');box.innerHTML='';
+    COLORS[key].forEach(function(cn){
+      var b=document.createElement('button');b.className='swatch'+(S.colors[key]===cn[1]?' sel':'');b.type='button';
+      b.innerHTML='<span class="dot" style="background:'+cn[1]+'"></span>'+cn[0];
+      b.onclick=function(){S.colors[key]=cn[1];S.colors[key+'Name']=cn[0];renderSwatches();renderElev();syncRenderIfShown();};
+      box.appendChild(b);
+    });
+  });
+}
+
+/* ================= PRICE ================= */
+function slabCost(){return S.slab==='yes'?Math.round(9*S.width*S.length):0;}
+function permitCost(){return S.permit==='yes'?450:0;}
+function calc(){
+  var m=model();var sq=S.width*S.length;
+  var base=m.base+m.perSqft*sq;
+  var openCost=S.openings.reduce(function(a,o){return a+(o.free?0:typeById(o.type).price);},0);
+  var optCost=0,optLines=[];
+  OPTIONS.forEach(function(o){if(S.opts[o.id]&&(!o.models||o.models.indexOf(S.model)>=0)){var p=optPrice(o);optCost+=p;optLines.push([o.name,p]);}});
+  var slab=slabCost(),permit=permitCost();
+  var total=base+openCost+optCost+slab+permit;
+  return {base:base,openCost:openCost,optLines:optLines,slab:slab,permit:permit,total:total,sq:sq};
+}
+function rtoMonthly(total){return Math.max(0,total-(S.down||0))/RTO_DIV[S.term];}
+function renderPrice(){
+  var c=calc();var m=model();
+  var rows=[['<b>'+m.name+' '+S.width+' × '+S.length+'</b> · '+c.sq+' sq ft · '+m.wind.split('·')[0].trim()+' · aluminum lap, baked enamel',c.base]];
+  if(c.openCost)rows.push(['Extra doors & windows (beyond the included door + window)',c.openCost]);
+  c.optLines.forEach(function(l){rows.push([l[0],l[1]]);});
+  rows.push(['Delivery, first 30 miles from your location',0]);
+  if(S.slab==='yes')rows.push(['Concrete slab '+S.width+' × '+S.length,c.slab]);
+  else if(S.slab==='have')rows.push(['Concrete slab, you already have one',0]);
+  if(S.permit==='yes')rows.push(['Permit handling',c.permit]);
+  else if(S.permit==='unsure')rows.push(['Permit, to be confirmed with your specialist',0]);
+  document.getElementById('breakdown').innerHTML=rows.map(function(r){return '<div class="line-row"><span>'+r[0]+'</span><b>'+(r[1]===0?'FREE':fmt(r[1]))+'</b></div>';}).join('');
+  var tb=document.getElementById('totalBig');tb.textContent=fmt(c.total);pulse(tb);
+  var mo=rtoMonthly(c.total);
+  document.getElementById('rtoBig').textContent=fmt(mo);
+  document.getElementById('rtoLine').textContent=S.term+' months · no credit check · through RTO National'+(S.down>0?' · after '+fmt(S.down)+' down':' · $0 down');
+  document.getElementById('rtoTotalLine').innerHTML='That\u2019s <strong>'+fmt(mo)+' a month for '+S.term+' months</strong>, '+fmt(Math.round(mo)*S.term)+' in total payments'+(S.down>0?', plus your '+fmt(S.down)+' down':'')+', and the shed is yours.';
+  var hp=document.getElementById('heroPrice');if(hp)hp.textContent=fmt(c.total);
+  var hr=document.getElementById('heroRto');if(hr)hr.textContent=fmt(mo)+'/mo';
+  var mb=document.getElementById('mbPrice');mb.textContent=fmt(c.total);pulse(mb);
+  document.getElementById('mbRto').textContent=fmt(mo)+'/mo';
+}
+document.getElementById('termRow').addEventListener('click',function(e){var b=e.target.closest('.term-btn');if(!b)return;S.term=parseInt(b.dataset.term);document.querySelectorAll('.term-btn').forEach(function(x){x.classList.toggle('sel',x===b);});renderOptions();renderPrice();});
+document.getElementById('downIn').addEventListener('input',function(e){S.down=Math.max(0,parseFloat(e.target.value)||0);renderPrice();});
+document.getElementById('slabSel').addEventListener('change',function(e){S.slab=e.target.value;renderPrice();});
+document.getElementById('permitSel').addEventListener('change',function(e){S.permit=e.target.value;renderPrice();});
+document.getElementById('levelSel').addEventListener('change',function(e){S.level=e.target.value;document.getElementById('siteNote').textContent=S.level==='slope'?'Sloped site noted, your specialist confirms leveling at the site check. Slab and permit still appear as their own lines below.':(S.level==='unsure'?'No problem, your specialist checks the ground at the site visit. Slab and permit still appear as their own lines below.':'Slab and permit appear as their own lines in your price breakdown below.');});
+document.getElementById('zipIn').addEventListener('input',function(){});
+
+/* ================= YARD RENDER + SMS GATE ================= */
+function yardMsg(txt,ok){var el=document.getElementById('yardMsg');el.textContent=txt;el.className='msg '+(ok?'ok':'err');if(!txt)el.className='msg';}
+function setYardPhoto(src){
+  S.yardSrc=src;
+  document.getElementById('yardPreview').innerHTML='<img src="'+src+'" alt="Your yard photo, where the shed will go" style="width:100%;height:220px;object-fit:cover">';
+  yardMsg('Photo loaded. Now verify your mobile below to unlock the render.',true);
+}
+document.getElementById('yardSampleBtn').addEventListener('click',function(){setYardPhoto('a/fd514600c8.jpg');});
+document.getElementById('yardFile').addEventListener('change',function(e){
+  var f=e.target.files&&e.target.files[0];if(!f)return;
+  if(!/^image\//.test(f.type)){yardMsg('That file isn\u2019t a photo we can use. Try a JPG or PNG of your yard, or use the sample yard.',false);return;}
+  var r=new FileReader();
+  r.onload=function(){setYardPhoto(r.result);};
+  r.onerror=function(){yardMsg('We couldn\u2019t read that photo. Try another one, or use the sample yard.',false);};
+  r.readAsDataURL(f);
+});
+document.getElementById('sendCodeBtn').addEventListener('click',function(){
+  var ph=document.getElementById('phoneIn').value.replace(/\D/g,'');
+  if(ph.length<10){yardMsg('Enter a valid mobile number so we can text your code.',false);return;}
+  yardMsg('',true);document.getElementById('yardMsg').className='msg';
+  S.demoCode=String(Math.floor(100000+Math.random()*900000));
+  document.getElementById('phoneStep').style.display='none';
+  document.getElementById('codeStep').style.display='block';
+  document.getElementById('demoCodeNote').innerHTML='Demo note: in the live version this code arrives by SMS. For this demo, your code is <strong style="font-size:16px">'+S.demoCode+'</strong>.';
+  document.getElementById('codeIn').focus();
+});
+document.getElementById('verifyBtn').addEventListener('click',function(){
+  var v=document.getElementById('codeIn').value.trim();
+  var cm=document.getElementById('codeMsg');
+  if(v!==S.demoCode){cm.textContent='That code doesn\u2019t match. Check the text and try again.';cm.className='msg err';return;}
+  cm.className='msg';cm.textContent='';
+  S.verified=true;
+  document.getElementById('codeStep').style.display='none';
+  document.getElementById('verifiedStep').style.display='block';
+});
+/* ---- Interactive render: the chosen model, cut out from its real catalog
+   photo, placed on the client's own yard photo. Draggable, resizable,
+   flippable, and it follows model / size / siding-color changes live. ---- */
+var shedPos={cx:50,b:7,w:56,placed:false};
+function shedDefaultW(){var v=26+S.length*1.15+(S.width-8)*0.8;return Math.round(Math.max(34,Math.min(80,v)));}
+function applyShedPos(){
+  var wrap=document.getElementById('shedWrap');if(!wrap)return;
+  wrap.style.left=(shedPos.cx-shedPos.w/2)+'%';
+  wrap.style.bottom=shedPos.b+'%';
+  wrap.style.width=shedPos.w+'%';
+  var sh=document.getElementById('renderShadow');
+  if(sh){sh.style.left=(shedPos.cx-shedPos.w*0.55)+'%';sh.style.width=(shedPos.w*1.1)+'%';sh.style.bottom='calc('+shedPos.b+'% - 9px)';}
+  var sl=document.getElementById('shedScale');if(sl&&document.activeElement!==sl)sl.value=shedPos.w;
+  wrap.setAttribute('aria-valuenow',Math.round(shedPos.w));
+  wrap.setAttribute('aria-valuetext','Shed takes '+Math.round(shedPos.w)+'% of the photo width');
+}
+function syncRenderShed(resetPos){
+  var m=model();if(!m||!m.cut)return;
+  var img=document.getElementById('renderShedImg');if(!img)return;
+  if(img.getAttribute('src')!==m.cut)img.src=m.cut;
+  img.alt=m.name+', your chosen shed, placed on your yard photo';
+  var tint=document.getElementById('shedTint');
+  if(tint){
+    tint.style.background=S.colors.siding;
+    tint.style.webkitMaskImage='url("'+m.cut+'")';tint.style.maskImage='url("'+m.cut+'")';
+    tint.style.webkitMaskSize='100% 100%';tint.style.maskSize='100% 100%';
+    tint.style.webkitMaskRepeat='no-repeat';tint.style.maskRepeat='no-repeat';
+  }
+  if(resetPos||!shedPos.placed){shedPos.cx=50;shedPos.b=7;shedPos.w=shedDefaultW();shedPos.placed=false;}
+  applyShedPos();
+}
+function syncRenderIfShown(){var ro=document.getElementById('renderOut');if(ro&&ro.style.display!=='none')syncRenderShed(false);}
+(function(){
+  var wrap=document.getElementById('shedWrap');var stage=document.getElementById('renderStage');
+  if(!wrap||!stage)return;
+  var drag=null;
+  function clampPos(){
+    shedPos.cx=Math.max(shedPos.w*0.2,Math.min(100-shedPos.w*0.2,shedPos.cx));
+    shedPos.b=Math.max(0,Math.min(58,shedPos.b));
+  }
+  wrap.addEventListener('pointerdown',function(e){
+    drag={x:e.clientX,y:e.clientY,cx:shedPos.cx,b:shedPos.b};
+    try{wrap.setPointerCapture(e.pointerId);}catch(err){}
+    e.preventDefault();
+  });
+  wrap.addEventListener('pointermove',function(e){
+    if(!drag)return;
+    var r=stage.getBoundingClientRect();if(!r.width||!r.height)return;
+    shedPos.cx=drag.cx+(e.clientX-drag.x)/r.width*100;
+    shedPos.b=drag.b-(e.clientY-drag.y)/r.height*100;
+    clampPos();shedPos.placed=true;applyShedPos();
+  });
+  function endDrag(){drag=null;}
+  wrap.addEventListener('pointerup',endDrag);
+  wrap.addEventListener('pointercancel',endDrag);
+  wrap.addEventListener('keydown',function(e){
+    var step=e.shiftKey?4:1.5;var used=true;
+    if(e.key==='ArrowLeft')shedPos.cx-=step;
+    else if(e.key==='ArrowRight')shedPos.cx+=step;
+    else if(e.key==='ArrowUp')shedPos.b+=step;
+    else if(e.key==='ArrowDown')shedPos.b-=step;
+    else if(e.key==='+'||e.key==='=')shedPos.w=Math.min(88,shedPos.w+2);
+    else if(e.key==='-'||e.key==='_')shedPos.w=Math.max(28,shedPos.w-2);
+    else used=false;
+    if(used){clampPos();shedPos.placed=true;applyShedPos();e.preventDefault();}
+  });
+  var sl=document.getElementById('shedScale');
+  if(sl)sl.addEventListener('input',function(){shedPos.w=parseInt(sl.value,10)||56;shedPos.placed=true;applyShedPos();});
+  var fb=document.getElementById('shedFlipBtn');
+  if(fb)fb.addEventListener('click',function(){document.getElementById('shedFlip').classList.toggle('flipped');});
+  var rb=document.getElementById('shedResetBtn');
+  if(rb)rb.addEventListener('click',function(){syncRenderShed(true);});
+})();
+
+document.getElementById('genRenderBtn').addEventListener('click',function(){
+  if(!S.verified){yardMsg('Verify your phone first, there\u2019s no render without it.',false);return;}
+  if(!S.yardSrc){yardMsg('Add a yard photo first, upload yours or use the sample yard.',false);document.getElementById('yardPreview').scrollIntoView({behavior:'smooth',block:'center'});return;}
+  document.getElementById('renderPlaceholder').style.display='none';
+  document.getElementById('renderOut').style.display='none';
+  document.getElementById('renderActions').style.display='none';
+  var ld=document.getElementById('renderLoading');ld.style.display='block';
+  setTimeout(function(){
+    ld.style.display='none';
+    document.getElementById('renderYardImg').src=S.yardSrc;
+    renderSizes();
+    syncRenderShed(true);
+    document.getElementById('renderOut').style.display='block';
+    document.getElementById('renderActions').style.display='block';
+    document.getElementById('renderOut').scrollIntoView({behavior:'smooth',block:'center'});
+  },1800);
+});
+
+/* ================= QUOTE / CLOSE, clean customer summary ================= */
+/* The production order is generated internally from the saved quote.
+   It is never shown, linked or offered in this customer flow. */
+function escHtml(s){return String(s==null?'':s).replace(/[&<>"']/g,function(ch){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch];});}
+function wallPlain(wall){return {front:'Front wall',back:'Back wall',left:'Left side wall',right:'Right side wall'}[wall]||wall;}
+function openingPlain(o){
+  var t=typeById(o.type);
+  var det=openingDetails(o);
+  var extra='';
+  if(det&&det!=='Not set'){extra=' ('+det.replace(' · included','').trim()+')';}
+  return t.label+extra+', '+fmtDist(o.dist)+' from the left corner'+(o.free?', included with your shed':'');
+}
+function openingsByWall(){
+  var order=['front','back','left','right'];var groups={};
+  order.forEach(function(w){groups[w]=[];});
+  S.openings.forEach(function(o){groups[o.wall].push(o);});
+  return order.map(function(w){return {wall:w,label:wallPlain(w),items:groups[w]};}).filter(function(g){return g.items.length;});
+}
+function optionsPlainList(c){
+  var list=c.optLines.map(function(l){return l[0];});
+  if(S.slab==='yes')list.push('Concrete slab');
+  else if(S.slab==='have')list.push('Concrete slab already on site');
+  if(S.permit==='yes')list.push('Permit handling');
+  else if(S.permit==='unsure')list.push('Permit, to be confirmed with your specialist');
+  return list;
+}
+function quoteSummary(){
+  ensureQuoteNo();
+  var c=calc();var mo=rtoMonthly(c.total);
+  var L=[];
+  L.push('SHED4LESS: YOUR QUOTE SUMMARY');
+  L.push('Quote #: '+S.quoteNo+'   Date: '+new Date().toLocaleDateString('en-US'));
+  var cust=(document.getElementById('custName').value||'').trim();
+  if(cust)L.push('Prepared for: '+cust);
+  L.push('');
+  L.push('Your shed: '+model().name+', '+S.width+' x '+S.length+' ft ('+c.sq+' sq ft)');
+  L.push('Details: '+model().wind+' · '+model().wallNote);
+  L.push('Colors: siding '+S.colors.sidingName+', roof '+S.colors.roofName+', trim '+S.colors.trimName+', door '+S.colors.doorName);
+  L.push('');
+  L.push('Doors & windows, by wall:');
+  var groups=openingsByWall();
+  if(!groups.length)L.push('  No doors or windows placed yet.');
+  groups.forEach(function(g){
+    L.push('  '+g.label+':');
+    g.items.forEach(function(o){L.push('    - '+openingPlain(o));});
+  });
+  L.push('');
+  var opts=optionsPlainList(c);
+  L.push('Options: '+(opts.length?opts.join(', '):'None selected'));
+  L.push('Site: '+(document.getElementById('custAddr').value||'To be confirmed')+' · ZIP '+(document.getElementById('zipIn').value||'not set')+' · Ground: '+S.level);
+  L.push('');
+  L.push('Total price: '+fmt(c.total)+' (reference/demo price)');
+  L.push('Rent-to-own: '+fmt(mo)+'/mo for '+S.term+' months'+(S.down>0?' after '+fmt(S.down)+' down':', $0 down')+' through RTO National');
+  L.push('Apply for rent-to-own: '+RTO_LINK);
+  L.push('Deposit to reserve: $500 · Price valid 7 days once confirmed.');
+  L.push('Your location: '+document.getElementById('locSel').value+', Shed4Less');
+  L.push('');
+  L.push('What happens next: a specialist confirms door and window placement with you, and then your order details go to production.');
+  L.push('Keep this summary together with your yard render.');
+  return L.join('\n');
+}
+function renderQuoteSummary(){
+  ensureQuoteNo();
+  var c=calc();var mo=rtoMonthly(c.total);
+  var groups=openingsByWall();
+  var openingsHtml=groups.length?groups.map(function(g){
+    return '<div style="margin-bottom:6px"><strong>'+escHtml(g.label)+':</strong><ul>'+g.items.map(function(o){return '<li>'+escHtml(openingPlain(o))+'</li>';}).join('')+'</ul></div>';
+  }).join(''):'<span>No doors or windows placed yet.</span>';
+  var opts=optionsPlainList(c);
+  var cust=(document.getElementById('custName').value||'').trim();
+  var html='';
+  html+='<div class="qs">';
+  html+='<div class="qs-head"><div><strong>Your quote summary</strong><span>Shed4Less · '+escHtml(document.getElementById('locSel').value)+'</span>'+(cust?'<span>Prepared for '+escHtml(cust)+'</span>':'')+'</div><div class="qs-no"><small>Quote number</small>'+escHtml(S.quoteNo)+'</div></div>';
+  html+='<dl style="margin:0">';
+  html+='<div class="qs-row"><dt>Model</dt><dd><strong>'+escHtml(model().name)+'</strong> · '+escHtml(model().wind)+'</dd></div>';
+  html+='<div class="qs-row"><dt>Size</dt><dd>'+S.width+' × '+S.length+' ft · '+c.sq+' sq ft · '+escHtml(model().wallNote)+'</dd></div>';
+  html+='<div class="qs-row"><dt>Colors</dt><dd>Siding '+escHtml(S.colors.sidingName)+' · Roof '+escHtml(S.colors.roofName)+' · Trim '+escHtml(S.colors.trimName)+' · Door '+escHtml(S.colors.doorName)+'</dd></div>';
+  html+='<div class="qs-row"><dt>Doors &amp; windows</dt><dd>'+openingsHtml+'</dd></div>';
+  html+='<div class="qs-row"><dt>Options</dt><dd>'+(opts.length?escHtml(opts.join(', ')):'None selected')+'</dd></div>';
+  html+='<div class="qs-row"><dt>Site</dt><dd>'+escHtml(document.getElementById('custAddr').value||'To be confirmed')+' · ZIP '+escHtml(document.getElementById('zipIn').value||'not set')+'</dd></div>';
+  html+='</dl>';
+  html+='<div class="qs-total"><div><span>Total price</span><b>'+fmt(c.total)+'</b></div><div><span>Rent-to-own · '+S.term+' months'+(S.down>0?' · '+fmt(S.down)+' down':' · $0 down')+'</span><b>'+fmt(mo)+'/mo</b></div><div><span>Deposit to reserve</span><b>$500</b></div></div>';
+  html+='<p class="note-sm" style="margin:10px 0 0">Reference/demo prices, final price grid set by Shed4Less. Price valid 7 days once confirmed. Keep this summary together with your yard render.</p>';
+  html+='</div>';
+  document.getElementById('quoteSummaryView').innerHTML=html;
+  document.getElementById('quoteActions').style.display='flex';
+}
+function ensureQuoteNo(){if(!S.quoteNo)S.quoteNo='S4L-2026-'+Math.floor(1000+Math.random()*9000);return S.quoteNo;}
+function showQuote(kind){
+  ensureQuoteNo();
+  var out=document.getElementById('quoteOut');out.style.display='block';
+  var loc=document.getElementById('locSel').value;
+  if(kind==='deposit'){
+    document.getElementById('quoteTitle').textContent='Reserved, quote '+S.quoteNo+' ✓';
+    document.getElementById('quoteText').innerHTML='<strong>$500 deposit recorded (demo).</strong> Your build is locked to you. Your salesperson at <b>'+escHtml(loc)+'</b> owns this order from here. Below is your clean quote summary, download it and keep it with your yard render.';
+  }else if(kind==='send'){
+    document.getElementById('quoteTitle').textContent='Design sent, quote '+S.quoteNo+' ✓';
+    document.getElementById('quoteText').innerHTML='Your quote summary was sent to <b>'+escHtml(loc)+'</b>. The salesperson who calls you already sees exactly what you built, nobody asks you the same questions twice. Below is your copy to keep.';
+  }else{
+    document.getElementById('quoteTitle').textContent='Quote '+S.quoteNo+' saved ✓';
+    document.getElementById('quoteText').innerHTML='Saved under your name. Your salesperson at <b>'+escHtml(loc)+'</b> can pull it up exactly as you built it. Below is your clean quote summary, download it as a PDF and keep it with your yard render.';
+  }
+  renderQuoteSummary();
+  out.scrollIntoView({behavior:'smooth',block:'center'});
+}
+document.getElementById('depositBtn').addEventListener('click',function(){
+  if(!document.getElementById('esignChk').checked){alert2('esign');return;}
+  showQuote('deposit');
+});
+function alert2(){var out=document.getElementById('quoteOut');out.style.display='block';document.getElementById('quoteTitle').textContent='One tap missing';document.getElementById('quoteText').innerHTML='Please check the confirmation box above the deposit button, that\u2019s your e-sign on the design and the $500 deposit.';document.getElementById('quoteSummaryView').innerHTML='';document.getElementById('quoteActions').style.display='none';out.scrollIntoView({behavior:'smooth',block:'center'});}
+document.getElementById('saveBtn').addEventListener('click',function(){showQuote('save');});
+document.getElementById('sendLocBtn').addEventListener('click',function(){showQuote('send');});
+function copySummary(){
+  ensureQuoteNo();var txt=quoteSummary();
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){showQuote('save');});}
+  else showQuote('save');
+}
+document.getElementById('copyBtn').addEventListener('click',copySummary);
+function downloadSummary(){
+  ensureQuoteNo();
+  /* Clean customer document as a real PDF (not a production sheet). */
+  try{
+    if(window.jspdf&&window.jspdf.jsPDF){
+      var doc=new window.jspdf.jsPDF({unit:'pt',format:'letter'});
+      var lines=doc.splitTextToSize(quoteSummary(),500);
+      doc.setFont('helvetica','bold');doc.setFontSize(16);doc.text('Shed4Less: Your Quote Summary',54,58);
+      doc.setFont('helvetica','normal');doc.setFontSize(11);
+      var body=quoteSummary().split('\n').slice(1).join('\n');
+      var bodyLines=doc.splitTextToSize(body,500);
+      doc.text(bodyLines,54,84);
+      doc.save(S.quoteNo+'-quote-summary.pdf');
+      showQuote('save');
+      return;
+    }
+    throw new Error('PDF library unavailable');
+  }catch(e){
+    /* Fallback: a clean, printable HTML document the customer can save as PDF. */
+    var htmlDoc='<!doctype html><html><head><meta charset="utf-8"><title>Shed4Less Quote Summary '+escHtml(S.quoteNo)+'</title><style>body{font-family:Arial,sans-serif;color:#1B1D1F;max-width:720px;margin:40px auto;padding:0 20px;line-height:1.55}h1{font-size:22px}pre{white-space:pre-wrap;font:inherit;border-top:2px solid #1B1D1F;padding-top:16px}</style></head><body><h1>Shed4Less: Your Quote Summary</h1><pre>'+escHtml(quoteSummary())+'</pre></body></html>';
+    var blob=new Blob([htmlDoc],{type:'text/html'});
+    var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=S.quoteNo+'-quote-summary.html';a.click();
+    setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
+    showQuote('save');
+  }
+}
+document.getElementById('dlBtn').addEventListener('click',downloadSummary);
+document.getElementById('dlBtn2').addEventListener('click',downloadSummary);
+document.getElementById('copyBtn2').addEventListener('click',copySummary);
+
+
+/* ================= LOCATIONS ================= */
+(function(){
+  var g=document.getElementById('locGrid');
+  LOCATIONS.forEach(function(l){
+    var d=document.createElement('div');d.className='card pad';
+    d.innerHTML='<h3 style="font-size:21px;margin:0 0 2px">'+l.name+'</h3><p style="margin:0 0 2px">'+l.addr+'</p><p style="margin:0 0 12px" class="note-sm">Mon-Sat · 10am-5pm</p><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-pine" href="tel:'+l.tel+'">'+l.phone+'</a><button class="btn btn-line" data-book="'+l.name+'">Book a visit</button></div>';
+    g.appendChild(d);
+  });
+  g.querySelectorAll('[data-book]').forEach(function(b){b.addEventListener('click',function(){
+    var sel=document.getElementById('locSel');var name=b.getAttribute('data-book');
+    for(var i=0;i<sel.options.length;i++){if(sel.options[i].text===name)sel.selectedIndex=i;}
+    document.getElementById('q-close').scrollIntoView({behavior:'smooth'});
+  });});
+})();
+
+/* ================= STEEL ASSISTED QUOTE ================= */
+document.getElementById('steelBtn').addEventListener('click',function(){
+  var n=document.getElementById('steelName').value.trim(),p=document.getElementById('steelPhone').value.replace(/\D/g,'');
+  var m=document.getElementById('steelMsg');
+  if(!n||p.length<10){m.textContent='Add your name and a valid cell phone and a steel specialist will start your quote.';m.className='msg err';m.style.display='block';return;}
+  m.textContent='Got it, '+n.split(' ')[0]+', your '+document.getElementById('steelWhat').value.toLowerCase()+' quote is started (ref S4L-STL-'+Math.floor(1000+Math.random()*9000)+'). A specialist calls you to spec it: size, wind zone, concrete and permits. (Demo, nothing is sent from this page.)';m.className='msg ok';m.style.display='block';
+});
+
+/* ================= STEPPER HIGHLIGHT ================= */
+(function(){
+  var chips=document.querySelectorAll('.step-chip');
+  var map={'q-model':0,'q-size':1,'q-plan':2,'q-options':3,'yard':4,'q-price':5,'q-close':6};
+  if('IntersectionObserver' in window){
+    var obs=new IntersectionObserver(function(es){
+      es.forEach(function(en){if(en.isIntersecting){var i=map[en.target.id];if(i!=null)chips.forEach(function(c,j){c.classList.toggle('active',j===i);});}});
+    },{rootMargin:'-40% 0px -50% 0px'});
+    Object.keys(map).forEach(function(id){var el=document.getElementById(id);if(el)obs.observe(el);});
+  }
+})();
+
+/* ================= RENDER ALL ================= */
+function renderAll(alsoOptions){
+  renderSizes();renderPlan();renderElev();renderPrice();
+  if(alsoOptions!==false)renderOptions();
+  renderSwatches();
+}
+renderModels();renderTypes();clampDist();syncDist();renderAll();
+document.getElementById('promoBuildBtn').addEventListener('click',function(){selectModel('bungalow',false);document.getElementById('quoter').scrollIntoView({behavior:'smooth'});});
+
+/* ================= HERO ASSEMBLY VIDEO ================= */
+(function(){
+  var v=document.getElementById('heroVideo');if(!v)return;
+  var playBtn=document.getElementById('hvPlay'),playLabel=document.getElementById('hvPlayLabel');
+  var steps=Array.prototype.slice.call(document.querySelectorAll('.hv-step'));
+  var times=steps.map(function(b){return parseFloat(b.getAttribute('data-seek'));});
+  function syncPlay(){
+    var playing=!v.paused&&!v.ended;
+    playBtn.classList.toggle('playing',playing);
+    playLabel.textContent=playing?'Pause':'Play';
+  }
+  function setActive(idx){
+    steps.forEach(function(b,i){
+      var on=i===idx;
+      b.classList.toggle('active',on);
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+  }
+  function activeFor(t){
+    var idx=0;
+    for(var i=0;i<times.length;i++){if(t>=times[i]-0.05)idx=i;}
+    return idx;
+  }
+  playBtn.addEventListener('click',function(){
+    if(v.paused||v.ended){v.play();}else{v.pause();}
+  });
+  document.getElementById('hvReplay').addEventListener('click',function(){
+    v.currentTime=0;setActive(0);v.play();
+  });
+  steps.forEach(function(b,i){
+    b.addEventListener('click',function(){
+      v.currentTime=times[i];setActive(i);v.play();
+    });
+  });
+  v.addEventListener('play',syncPlay);
+  v.addEventListener('pause',syncPlay);
+  v.addEventListener('ended',function(){setActive(times.length-1);syncPlay();});
+  v.addEventListener('timeupdate',function(){setActive(activeFor(v.currentTime));});
+  v.addEventListener('loadedmetadata',syncPlay);
+  /* Autoplay muted once on desktop only, it ends paused on the reassembled shed; mobile and reduced-motion start from the poster */
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var desktop=window.matchMedia('(min-width: 861px)').matches;
+  if(!reduce&&desktop){
+    var p=v.play();
+    if(p&&p.catch)p.catch(function(){syncPlay();});
+  }
+  syncPlay();
+})();
+</script>
+<script>
+/* Mobile price bar: stays out of the way while the hero video step buttons
+   (Roof, Siding, Frame, Done) can still sit in the bottom strip of the screen,
+   and slides in the moment they have scrolled fully clear of that strip.
+   That way the fixed bar never covers them at any scroll position. */
+(function(){
+  var bar=document.getElementById('mobileBar');
+  var vbar=document.querySelector('.hero-vbar');
+  if(!bar)return;
+  function setBar(on){
+    bar.classList.toggle('bar-on',on);
+    /* While the bar is away it is out of the tab order and the accessibility
+       tree too, and comes back the moment it slides in. */
+    if(on){bar.removeAttribute('aria-hidden');bar.removeAttribute('inert');}
+    else{bar.setAttribute('aria-hidden','true');bar.setAttribute('inert','');}
+  }
+  if(!vbar){setBar(true);return;}
+  var ticking=false;
+  function upd(){
+    ticking=false;
+    if(window.innerWidth>760){setBar(false);return;}
+    var r=vbar.getBoundingClientRect();
+    var limit=window.innerHeight-bar.offsetHeight+2;
+    setBar(r.bottom<=limit);
+  }
+  function onScroll(){if(!ticking){ticking=true;window.requestAnimationFrame(upd);}}
+  window.addEventListener('scroll',onScroll,{passive:true});
+  window.addEventListener('resize',onScroll);
+  window.addEventListener('load',upd);
+  upd();
+})();
+</script>
+</body>
+</html>

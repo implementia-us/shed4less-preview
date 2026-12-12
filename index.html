@@ -232,7 +232,9 @@ tr:last-child td{border-bottom:0}
 .msg.err{display:block;background:var(--bone);color:#7C2D1E;border:1px solid #7C2D1E}
 .msg.ok{display:block;background:var(--bone);color:var(--graphite);border:1px solid var(--graphite)}
 .elev-wrap{background:var(--bone2);border-radius:2px;padding:10px 6px 0;border:1px solid var(--concrete)}
-.table-scroll{overflow-x:auto}
+.table-scroll{overflow-x:auto;max-width:100%}
+.plan-grid>*,.size-grid>*{min-width:0}
+@media(max-width:760px){.size-visual{flex-wrap:wrap}.size-visual svg{max-width:100%;height:auto}}
 .stars{color:var(--concrete);font-size:16px;letter-spacing:2px}
 /* clean quote summary (customer document, on screen) */
 .qs{background:#fff;border:1px solid var(--concrete);border-radius:2px;padding:18px;margin-top:12px;text-align:left}
@@ -285,8 +287,8 @@ tr:last-child td{border-bottom:0}
     </div>
   </div>
   <div class="hero-media">
-    <video id="heroVideo" poster="a/a6a69eb8b4.jpg" muted playsinline preload="metadata" aria-label="Video: exploded view of a gray steel framing shed with horizontal metal siding in a backyard with grass and a tree, the dark gable roof lifts off, the white door and window come out, the gray siding peels away panel by panel, the wrap separates, the galvanized steel framing with X bracing stands alone on the wood base, then it all reassembles into the finished shed">
-      <source src="a/572490f9cb.mp4" type="video/mp4">
+    <video id="heroVideo" poster="a/1895c636af.jpg" muted playsinline preload="metadata" aria-label="Video: exploded view of a gray steel framing shed with horizontal metal siding in a backyard with grass and a tree, the dark gable roof lifts off, the white door and window come out, the gray siding peels away panel by panel, the wrap separates, the galvanized steel framing with X bracing stands alone on the wood base, then it all reassembles into the finished shed">
+      <source src="a/cf158bd27a.bin" type="video/mp4">
     </video>
     <div class="hero-vbar" role="group" aria-label="Assembly video controls">
       <button type="button" class="hv-btn" id="hvPlay" aria-label="Play or pause the assembly video"><svg class="hv-ic-play" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg><svg class="hv-ic-pause" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="1" width="3" height="10" fill="currentColor"/><rect x="7" y="1" width="3" height="10" fill="currentColor"/></svg><span id="hvPlayLabel">Play</span></button>
@@ -308,7 +310,7 @@ tr:last-child td{border-bottom:0}
 <!-- PROMO STRIP: the Classic Bungalow build, its own band below the hero -->
 <section class="promo-strip" aria-label="Start with this build">
   <div class="wrap promo-in">
-    <img src="a/72c82db2c5.webp" alt="The real Classic Bungalow, wood-grain finish, white glass door and two windows with shutters">
+    <img src="a/4a1e176d6d.webp" alt="The real Classic Bungalow, wood-grain finish, white glass door and two windows with shutters">
     <div class="promo-b">
       <p class="promo-label">Start with this build · Most popular</p>
       <h3>Classic Bungalow · 12 × 24</h3>
@@ -617,7 +619,7 @@ tr:last-child td{border-bottom:0}
 <!-- YARD TEASER -->
 <section class="sec sec-pine" style="padding:40px 0">
   <div class="wrap" style="display:flex;gap:24px;align-items:center;flex-wrap:wrap">
-    <img src="a/fd514600c8.jpg" alt="An empty Florida backyard, ready for a shed" style="width:300px;max-width:100%;height:170px;object-fit:cover;border-radius:2px">
+    <img src="a/8700b9b83b.jpg" alt="An empty Florida backyard, ready for a shed" style="width:300px;max-width:100%;height:170px;object-fit:cover;border-radius:2px">
     <div style="flex:1;min-width:260px">
       <h2 style="font-size:28px;margin:0 0 6px">Not sure it fits? See it in your yard first.</h2>
       <p style="margin:0 0 14px;color:#E7E4DD">Upload a photo of the spot, verify your phone, and get your build rendered right onto your yard, before you reserve.</p>
@@ -634,8 +636,8 @@ tr:last-child td{border-bottom:0}
     <div id="catalogList"></div>
     <div class="real-videos" style="margin-top:8px">
       <div class="real-video">
-        <video poster="a/b1cce25f64.jpg" muted loop playsinline controls preload="metadata" aria-label="Video: the real Cabana shed from the Shed4Less catalog, animated from its own photo, low silver metal hip roof, light gray lap siding, white double glass doors and wood-frame windows">
-          <source src="a/5880fd9d76.mp4" type="video/mp4">
+        <video poster="a/b8412f1cc2.jpg" muted loop playsinline controls preload="metadata" aria-label="Video: the real Cabana shed from the Shed4Less catalog, animated from its own photo, low silver metal hip roof, light gray lap siding, white double glass doors and wood-frame windows">
+          <source src="a/4299c6a661.bin" type="video/mp4">
         </video>
         <div class="rv-b">
           <h3>The Cabana, the real one</h3>
@@ -643,8 +645,8 @@ tr:last-child td{border-bottom:0}
         </div>
       </div>
       <div class="real-video">
-        <video poster="a/765d5e69ce.jpg" muted loop playsinline controls preload="metadata" aria-label="Video: the real Country Inn shed from the Shed4Less catalog, animated from its own photo, steeper roof with red Perma Tile finish and a wood front porch">
-          <source src="a/12d1d677b6.mp4" type="video/mp4">
+        <video poster="a/4c9747d06b.jpg" muted loop playsinline controls preload="metadata" aria-label="Video: the real Country Inn shed from the Shed4Less catalog, animated from its own photo, steeper roof with red Perma Tile finish and a wood front porch">
+          <source src="a/499781223e.bin" type="video/mp4">
         </video>
         <div class="rv-b">
           <h3>The Country Inn, the real one</h3>
@@ -660,10 +662,10 @@ tr:last-child td{border-bottom:0}
   <div class="wrap">
     <h2>Steel buildings</h2>
     <p class="sec-sub">Bigger than a shed? Garages, carports, shop-ports, RV covers and full custom steel, Florida Building Code approved, with turn-key installs by licensed pros.</p>
-    <img src="a/510150239e.jpg" alt="A steel carport structure installed in Florida" style="width:100%;height:300px;object-fit:cover;border-radius:2px;margin-bottom:24px">
+    <img src="a/24876cd0c6.jpg" alt="A steel carport structure installed in Florida" style="width:100%;height:300px;object-fit:cover;border-radius:2px;margin-bottom:24px">
     <div class="frame-video">
-      <video poster="a/3f71de7c13.jpg" muted loop playsinline controls preload="metadata" aria-label="Video: walkthrough inside the steel framing system, galvanized framing with X bracing, the window and the plywood floor">
-        <source src="a/3c173f321a.mp4" type="video/mp4">
+      <video poster="a/edaedbe46b.jpg" muted loop playsinline controls preload="metadata" aria-label="Video: walkthrough inside the steel framing system, galvanized framing with X bracing, the window and the plywood floor">
+        <source src="a/adda9964be.bin" type="video/mp4">
       </video>
       <div class="rv-b">
         <h3>Inside the steel framing system</h3>
@@ -703,7 +705,7 @@ tr:last-child td{border-bottom:0}
   <div class="wrap">
     <h2>Premium metal buildings</h2>
     <p class="sec-sub">Turn-key packages with concrete and permits included, priced exactly as published, no games. These are real package prices.</p>
-    <img src="a/fce1ea41dc.jpg" alt="A premium metal building with two roll-up doors on a concrete slab" style="width:100%;height:280px;object-fit:cover;border-radius:2px;margin-bottom:24px">
+    <img src="a/a9f38e0def.jpg" alt="A premium metal building with two roll-up doors on a concrete slab" style="width:100%;height:280px;object-fit:cover;border-radius:2px;margin-bottom:24px">
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px">
       <div class="card pad">
         <h3 style="font-size:24px;margin:0">The Ambassador</h3>
@@ -826,29 +828,6 @@ tr:last-child td{border-bottom:0}
   </div>
 </section>
 
-<!-- PRESENTATION -->
-<section class="sec sec-pine" id="benchmark">
-  <div class="wrap">
-    <h2>How this site beats what competitors run</h2>
-    <p class="sec-sub">We studied every serious online shed quoter in the U.S. before building this page. Each piece here exists because a pro proved it works.</p>
-    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px">
-      <div style="background:#2A2D30;border:1px solid var(--line-d);border-radius:2px;padding:18px"><h3 style="font-size:20px;margin:0 0 4px">Keen's Buildings</h3><p style="margin:0;color:#E7E4DD">Copied: the <strong>instant price</strong> while you design, and the <strong>confirmation call</strong>, a specialist verifies placement before building. That call is built into our Step 7.</p></div>
-      <div style="background:#2A2D30;border:1px solid var(--line-d);border-radius:2px;padding:18px"><h3 style="font-size:20px;margin:0 0 4px">Tuff Shed</h3><p style="margin:0;color:#E7E4DD">Copied: the <strong>itemized price formula</strong>, base, options, delivery, slab and permit as separate lines, and the <strong>saved design</strong> you can return to.</p></div>
-      <div style="background:#2A2D30;border:1px solid var(--line-d);border-radius:2px;padding:18px"><h3 style="font-size:20px;margin:0 0 4px">Old Hickory</h3><p style="margin:0;color:#E7E4DD">Copied: <strong>2D plan verification</strong>, check every door and window on a flat drawing, and <strong>per-unit inventory payments</strong>, price and monthly side by side.</p></div>
-      <div style="background:#2A2D30;border:1px solid var(--line-d);border-radius:2px;padding:18px"><h3 style="font-size:20px;margin:0 0 4px">Leonard</h3><p style="margin:0;color:#E7E4DD">Copied: the <strong>financing comparison</strong>, terms side by side in plain language, on the dealer's own site instead of a handoff.</p></div>
-      <div style="background:#2A2D30;border:1px solid var(--line-d);border-radius:2px;padding:18px"><h3 style="font-size:20px;margin:0 0 4px">IdeaRoom</h3><p style="margin:0;color:#E7E4DD">Copied: the <strong>fine-adjust arrows</strong> on the floor plan, drag with a finger, then nudge inch by inch. The detail that makes placement work on a phone.</p></div>
-      <div style="background:var(--bone);color:var(--asphalt);border-radius:2px;padding:18px"><h3 style="font-size:20px;margin:0 0 4px">Superior Sheds, the supplier</h3><p style="margin:0">Shed4Less's own manufacturer has <strong>none of this</strong>: no quoter, no prices, no plan, only a form and a phone number. This page is the selling tool the supplier doesn't give its dealers.</p></div>
-    </div>
-    <h3 style="font-size:24px;margin:32px 0 12px">The 5-minute demo</h3>
-    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px">
-      <div style="border:1.5px solid var(--line-d);border-radius:2px;padding:16px"><div style="color:#8E9089;font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.05em">Minute 0-1</div><strong>The ad at 9 PM</strong><p style="margin:4px 0 0;color:#E7E4DD;font-size:14.5px">“This is what your customer sees tonight, with the lot closed, the model from the ad, with a price and a payment.”</p></div>
-      <div style="border:1.5px solid var(--line-d);border-radius:2px;padding:16px"><div style="color:#8E9089;font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.05em">Minute 1-2</div><strong>Price moving</strong><p style="margin:4px 0 0;color:#E7E4DD;font-size:14.5px">Pick the Classic Bungalow 12×24. The price moves with every tap. “No waiting for a call-back to know the cost.”</p></div>
-      <div style="border:1.5px solid var(--line-d);border-radius:2px;padding:16px"><div style="color:#8E9089;font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.05em">Minute 2-3</div><strong>The plan + the yard</strong><p style="margin:4px 0 0;color:#E7E4DD;font-size:14.5px">Place the doors on the plan, then show the shed rendered on the sample yard photo. “Your paper worksheet, filled out by the customer, checked by the system.”</p></div>
-      <div style="border:1.5px solid var(--line-d);border-radius:2px;padding:16px"><div style="color:#8E9089;font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.05em">Minute 3-4</div><strong>The deposit</strong><p style="margin:4px 0 0;color:#E7E4DD;font-size:14.5px">Show the $500 deposit and the saved quote. “This is where a question becomes money, with a named salesperson attached.”</p></div>
-      <div style="border:1.5px solid var(--line-d);border-radius:2px;padding:16px"><div style="color:#8E9089;font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.05em">Minute 4-5</div><strong>Hand him the phone</strong><p style="margin:4px 0 0;color:#E7E4DD;font-size:14.5px">Let Larry build one himself, no help. If he finishes without a single question, the demo is already won.</p></div>
-    </div>
-  </div>
-</section>
 </main>
 
 <!-- FOOTER -->
@@ -941,12 +920,12 @@ tr:last-child td{border-bottom:0}
 /* ================= DATA (demo reference prices, editable) ================= */
 var RTO_LINK='https://www.rtonational.com/apply/d56f0b94-d9eb-4f85-a1a0-5cc041d197c0';
 var MODELS=[
- {id:'bungalow',name:'Classic Bungalow',img:'a/72c82db2c5.webp',cut:'a/c422168e65.png',roof:'gable',desc:'Gable metal roof, aluminum lap siding with baked enamel finish. Shown in its wood-grain finish with a white glass door and two windows with shutters. The volume model, the one on every lot.',range:'6×8 to 14×40',widths:[6,8,10,12,14],maxLen:40,minLen:8,base:1200,perSqft:24,wind:'170 MPH',wallNote:'76 in walls (6-10 ft wide) · 84 in (12-14 ft)'},
- {id:'floridian',name:'Floridian',img:'a/d8c3390eea.webp',cut:'a/7ac456c507.png',roof:'gable',desc:'Gable roof with baked enamel finish and Florida-climate materials, on the wide Bungalow size range. Shown exactly as listed at Shed4Less: a burgundy unit with a roll-up door on the front.',range:'6×8 to 14×40',widths:[6,8,10,12,14],maxLen:40,minLen:8,base:1300,perSqft:26,wind:'170 MPH',wallNote:'76-84 in walls by width'},
- {id:'cabana',name:'Cabana',img:'a/3d0f19c5bc.webp',cut:'a/f1c30a87c1.png',roof:'hip',desc:'Low profile, 84 in walls under a low-pitch metal hip roof. Light gray lap siding, white double glass doors and wood-frame windows, exactly as it sits on the lot.',range:'8×8 to 14×40',widths:[8,10,12,14],maxLen:40,minLen:8,base:1500,perSqft:30,wind:'170 MPH · 200 MPH Exposure D option',wallNote:'84 in walls'},
- {id:'country',name:'Country Inn',img:'a/96b4b4a550.webp',cut:'a/16f9751156.png',roof:'gable',desc:'Steeper roof with an overhang, shown with its red Perma Tile finish and a wood porch at the front. Made to match the house and pass deed-restricted neighborhoods.',range:'8×8 to 14×40',widths:[8,10,12,14],maxLen:40,minLen:8,base:1550,perSqft:31,wind:'170 MPH Exposure C · 200 MPH Exposure D option',wallNote:'84 in walls'},
- {id:'rollup',name:'Bungalow Roll Up',img:'a/86b9af8f28.webp',cut:'a/b3f4f25216.png',roof:'gable',desc:'Bungalow base with a roll-up door from 6 to 9 ft, diamond plate over reinforced wood at the entry, and a side walk-in door on units over 12×20. Shown exactly as listed at Shed4Less: a green metal building with two roll-up doors.',range:'6×8 to 14×40',widths:[6,8,10,12,14],maxLen:40,minLen:8,base:1400,perSqft:27,wind:'170 MPH',wallNote:'76 in walls (6-10 ft wide) · 84 in (12-14 ft)'},
- {id:'storage',name:'Bungalow Storage',img:'a/1a90436b36.webp',cut:'a/ac2e18c4c6.png',roof:'gable',desc:'The simple Bungalow storage version, a plain cream shed with one wide door and standard 48 to 60 in doors. Nothing you don\u2019t need.',range:'6×8 to 14×40',widths:[6,8,10,12,14],maxLen:40,minLen:8,base:1000,perSqft:21,wind:'170 MPH',wallNote:'76-84 in walls by width'}
+ {id:'bungalow',name:'Classic Bungalow',img:'a/4a1e176d6d.webp',cut:'a/f039efa2a5.png',roof:'gable',desc:'Gable metal roof, aluminum lap siding with baked enamel finish. Shown in its wood-grain finish with a white glass door and two windows with shutters. The volume model, the one on every lot.',range:'6×8 to 14×40',widths:[6,8,10,12,14],maxLen:40,minLen:8,base:1200,perSqft:24,wind:'170 MPH',wallNote:'76 in walls (6-10 ft wide) · 84 in (12-14 ft)'},
+ {id:'floridian',name:'Floridian',img:'a/909012ee50.webp',cut:'a/62cd740b5a.png',roof:'gable',desc:'Gable roof with baked enamel finish and Florida-climate materials, on the wide Bungalow size range. Shown exactly as listed at Shed4Less: a burgundy unit with a roll-up door on the front.',range:'6×8 to 14×40',widths:[6,8,10,12,14],maxLen:40,minLen:8,base:1300,perSqft:26,wind:'170 MPH',wallNote:'76-84 in walls by width'},
+ {id:'cabana',name:'Cabana',img:'a/8151fcbd92.webp',cut:'a/cd495f193f.png',roof:'hip',desc:'Low profile, 84 in walls under a low-pitch metal hip roof. Light gray lap siding, white double glass doors and wood-frame windows, exactly as it sits on the lot.',range:'8×8 to 14×40',widths:[8,10,12,14],maxLen:40,minLen:8,base:1500,perSqft:30,wind:'170 MPH · 200 MPH Exposure D option',wallNote:'84 in walls'},
+ {id:'country',name:'Country Inn',img:'a/bf73e9dee0.webp',cut:'a/6b0641826d.png',roof:'gable',desc:'Steeper roof with an overhang, shown with its red Perma Tile finish and a wood porch at the front. Made to match the house and pass deed-restricted neighborhoods.',range:'8×8 to 14×40',widths:[8,10,12,14],maxLen:40,minLen:8,base:1550,perSqft:31,wind:'170 MPH Exposure C · 200 MPH Exposure D option',wallNote:'84 in walls'},
+ {id:'rollup',name:'Bungalow Roll Up',img:'a/79d4030454.webp',cut:'a/3b47c4745d.png',roof:'gable',desc:'Bungalow base with a roll-up door from 6 to 9 ft, diamond plate over reinforced wood at the entry, and a side walk-in door on units over 12×20. Shown exactly as listed at Shed4Less: a green metal building with two roll-up doors.',range:'6×8 to 14×40',widths:[6,8,10,12,14],maxLen:40,minLen:8,base:1400,perSqft:27,wind:'170 MPH',wallNote:'76 in walls (6-10 ft wide) · 84 in (12-14 ft)'},
+ {id:'storage',name:'Bungalow Storage',img:'a/c8508dde41.webp',cut:'a/e65e2c0c57.png',roof:'gable',desc:'The simple Bungalow storage version, a plain cream shed with one wide door and standard 48 to 60 in doors. Nothing you don\u2019t need.',range:'6×8 to 14×40',widths:[6,8,10,12,14],maxLen:40,minLen:8,base:1000,perSqft:21,wind:'170 MPH',wallNote:'76-84 in walls by width'}
 ];
 var LENGTHS=[8,10,12,14,16,20,24,28,30,32,34,36,40];
 var OPENING_TYPES=[
@@ -1303,7 +1282,7 @@ function setYardPhoto(src){
   document.getElementById('yardPreview').innerHTML='<img src="'+src+'" alt="Your yard photo, where the shed will go" style="width:100%;height:220px;object-fit:cover">';
   yardMsg('Photo loaded. Now verify your mobile below to unlock the render.',true);
 }
-document.getElementById('yardSampleBtn').addEventListener('click',function(){setYardPhoto('a/fd514600c8.jpg');});
+document.getElementById('yardSampleBtn').addEventListener('click',function(){setYardPhoto('a/8700b9b83b.jpg');});
 document.getElementById('yardFile').addEventListener('change',function(e){
   var f=e.target.files&&e.target.files[0];if(!f)return;
   if(!/^image\//.test(f.type)){yardMsg('That file isn\u2019t a photo we can use. Try a JPG or PNG of your yard, or use the sample yard.',false);return;}

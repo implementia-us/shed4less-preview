@@ -253,7 +253,7 @@ footer{padding:26px 0 40px;color:var(--muted);font-size:13px}
       </div>
     </div>
     <div class="steps">
-      <div class="step-row"><div class="step-num">1</div><div><h3>Mine the hard drives</h3><p>Years of photos and videos of real sheds, real deliveries and real customers are sitting on your old drives. We download and mine that archive first, and turn it into a working content library: the raw material for everything the content engine publishes from then on.</p></div></div>
+      <div class="step-row"><div class="step-num">1</div><div><h3>Your archive becomes content</h3><p>Years of photos and videos of real sheds, real deliveries and real customers, filmed by your own team, become a steady stream of content that brings buyers in. Twenty years of real work, finally working for you online.</p></div></div>
       <div class="step-row"><div class="step-num">2</div><div><h3>Train the AI assistant on your information</h3><p>The assistant learns your models, your prices, your financing and your way of selling, including your own pattern: mirror the customer, ask the questions that build trust, and always run the flood zone check before a quote goes out, so the expensive mistakes get caught early.</p></div></div>
       <div class="step-row"><div class="step-num">3</div><div><h3>The GoHighLevel workflow, live</h3><p>The sales and follow-up workflow goes live on your GoHighLevel: every new lead answered by text, WhatsApp and email, every quote followed until it closes, every order traveling to the supplier on its own, permits followed, deliveries coordinated, and status updates and review requests running on their own.</p></div></div>
       <div class="step-row"><div class="step-num">4</div><div><h3>The website with the quote tool</h3><p>Your website stops being a brochure and becomes a store: the customer configures his shed, sees his price and his monthly payment, and pays his deposit online, at any hour.</p></div></div>
@@ -311,10 +311,10 @@ var AREAS=[
   {name:"Facebook",desc:"Your page and your marketplace presence, pointed at the quote tool instead of at a phone number."},
   {name:"Google",desc:"Your business profile and your reviews. The workflow answers every review, and asks every delivered customer for one."}]},
 {id:"content",name:"Content Engine",lines:["Content","Engine"],kind:"new",color:TEAL,x:925,y:225,
- desc:"Years of your own history are sitting on old hard drives: photos and videos of real sheds, real deliveries and real customers. We mine that archive and turn it into a weekly rhythm of content with your own material, not stock photos.",
- points:["<b>Step one of the plan:</b> download and mine the drives first","<b>Real sheds, real yards, real customers:</b> the material no competitor can copy","<b>Feeds every channel:</b> Instagram, Facebook, YouTube and TikTok, on a fixed weekly rhythm"],
+ desc:"Years of your own history: photos and videos of real sheds, real deliveries and real customers, filmed by your own team. That archive becomes a weekly rhythm of content with your own material, not stock photos.",
+ points:["<b>Your own archive:</b> years of real sheds, already filmed by your team","<b>Real sheds, real yards, real customers:</b> the material no competitor can copy","<b>Feeds every channel:</b> Instagram, Facebook, YouTube and TikTok, on a fixed weekly rhythm"],
  children:[
-  {name:"Hard drive archive",desc:"The old drives, mined and organized: years of marketing material that today is locked in a drawer."},
+  {name:"Your archive of real sheds",desc:"Years of photos and videos of real sheds, real deliveries and real customers, filmed by your own team over twenty years."},
   {name:"Alba's video library",desc:"The Instagram videos Alba is already downloading, organized and ready to reuse."},
   {name:"Weekly posts",desc:"A fixed weekly rhythm of posts built from your real stock, your real prices and your real deliveries."},
   {name:"Lot videos",desc:"Your salespeople on camera at their own lots, the faces your reviews already praise by name."}]},
@@ -343,8 +343,8 @@ var AREAS=[
   {name:"Order sent, nothing retyped",desc:"The purchase order travels to Superior or the plant with the signed floor plan attached: model, size, options and every opening in its measured place."},
   {name:"Build date from the real queue",desc:"The supplier loads the written build date from his actual production queue. That date flows back into the system, and it is the date the customer is told."},
   {name:"Changes told the same day",desc:"If production moves the date, the system tells the customer that same day, with the reason. He never finds out late, and never has to call to find out."},
-  {name:"Permit tracking by county",desc:"Every permit is followed county by county: filed, in review, approved, with an alert the moment its status changes."},
-  {name:"The 180-day window",desc:"Once a permit is issued, the work has to start and pass a first inspection inside 180 days or the permit expires. The system watches that clock and warns before it runs out."}]},
+  {name:"Permit followed to approval",desc:"Every permit is followed from filing to approval, with an alert the moment its status changes."},
+  {name:"Deadlines on the radar",desc:"Every permit carries deadlines of its own. The system watches them and warns your team before one can run out, so no order ever dies on a date nobody saw."}]},
 {id:"delivery",name:"Delivery and Installation",lines:["Delivery and","Installation"],kind:"new",color:TEAL,x:800,y:430,
  desc:"Delivery stops being phone tag. The system coordinates the carrier, locks the delivery price into the order, confirms the appointment with the customer, and closes the loop with a photo and a signed delivery.",
  points:["<b>Delivery priced in the quote,</b> by weight and distance, and locked when the order is confirmed with the assigned carrier","<b>The appointment is confirmed</b> with the customer before the truck rolls","<b>Proof of delivery:</b> a photo of the installed building and the customer's signature, filed on his order"],
@@ -409,9 +409,9 @@ var FLOW=[
 {n:"The order travels to the supplier",t:"Deposit in, order out, nothing retyped",
  d:"The moment the deposit is confirmed, the system builds the purchase order by itself, with the signed floor plan and every door and window in its measured place, and sends it to the supplier or the plant. The supplier confirms the order and loads the written build date from his real production queue, and that date flows back into the system and out to the customer.",
  b:["<b>Generated from what he configured,</b> no retyping, nothing lost between the sale and the build","<b>The build date comes from the supplier's real queue,</b> not from a salesman's guess","<b>If the date ever moves,</b> the customer hears it the same day it moves, with the reason"]},
-{n:"Permit tracked, county by county",t:"Filed, watched, approved",
- d:"The permit is filed and followed county by county: filed, in review, approved, with an alert the moment anything changes. Once it is issued, the clock starts: the work has to begin and pass a first inspection inside 180 days or the permit expires, and the system watches that window so no order ever dies on a deadline nobody saw.",
- b:["<b>Status followed automatically,</b> county by county","<b>Alerts on every change,</b> to your team and to the customer","<b>The 180-day window</b> watched until the work starts"]},
+{n:"Permit followed to approval",t:"Filed, watched, approved",
+ d:"The permit is filed and followed until it is approved, with an alert the moment anything changes, and every deadline it carries watched until the work starts.",
+ b:["<b>Status followed automatically,</b> from filing to approval","<b>Alerts on every change,</b> to your team and to the customer","<b>Every deadline watched</b> until the work starts"]},
 {n:"Followed at every stage, by a person with a name",t:"Not notices: accompaniment",
  d:"From deposit to delivery, the customer gets an update at every step, and behind every update there is a named owner and a next step with a date. If the customer goes quiet, the system checks in and flags the case for a person. If he raises a problem, a person takes over with the full conversation and the full order history in front of them. This is the direct answer to the complaint pattern behind a bad review score: silence, not product.",
  b:["<b>An owner and a next step</b> at every stage of every order","<b>Silence triggers a follow-up,</b> before it becomes a complaint","<b>His own order page,</b> with the name of the person responsible for his order"]},
@@ -427,7 +427,7 @@ var FLOW=[
 var PIECES=[
 {tag:"New area 1 · Content",color:TEAL,bg:"var(--teal-soft)",title:"Content Engine",
  d:"Your best marketing material already exists. It is sitting on your old hard drives and on your Instagram, years of real sheds in real yards.",
- b:["<b>Mine the drives</b> and organize the archive into a working library","<b>Alba's downloads</b> from Instagram join the same library","<b>A weekly rhythm</b> of posts and lot videos, all from real material"]},
+ b:["<b>Your own archive</b> of real sheds, deliveries and customers, at work online","<b>Alba's downloads</b> from Instagram feed the same stream","<b>A weekly rhythm</b> of posts and lot videos, all from real material"]},
 {tag:"New area 2 · Sales",color:TEAL,bg:"var(--teal-soft)",title:"AI Sales Assistant",
  d:"Trained on your information and your pattern, answering in under a minute at any hour, in English and Spanish.",
  b:["<b>Quotes from your real grid</b> and books visits with your salespeople","<b>Your pattern built in:</b> mirror, trust questions, flood zone check","<b>Hard limits:</b> no delivery dates promised, no refunds decided, no financing approved"]},
@@ -442,7 +442,7 @@ var PIECES=[
  b:["<b>Approves</b> the sensitive answers before they go out","<b>Receives</b> every human handoff with full context","<b>Speaks both languages</b> your buyers speak"]},
 {tag:"New area 6 · Orders",color:TEAL,bg:"var(--teal-soft)",title:"Orders to the Supplier",
  d:"The deposit lands and the order builds itself: purchase order, signed floor plan and every opening in its measured place, straight to the supplier or the plant.",
- b:["<b>The supplier confirms</b> and loads the written build date from his real production queue","<b>Date changes</b> reach the customer the same day they happen","<b>Permits followed</b> county by county, with the 180-day start window watched"]},
+ b:["<b>The supplier confirms</b> and loads the written build date from his real production queue","<b>Date changes</b> reach the customer the same day they happen","<b>Permits followed</b> to approval, with every deadline watched"]},
 {tag:"New area 7 · Delivery",color:TEAL,bg:"var(--teal-soft)",title:"Delivery and Installation",
  d:"The truck, the crew and the customer meet on the same day, and the delivery closes with proof, not with a promise.",
  b:["<b>Carrier coordinated</b> against the customer's schedule","<b>Appointment confirmed</b> in writing before the truck rolls","<b>Photo and signature</b> filed on the order when the building is in place"]},
